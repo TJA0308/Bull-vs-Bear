@@ -321,12 +321,20 @@
       h("span", { text: "$" + u.cost_usd.toFixed(3) })));
   }
 
+  function currentDebate() { return debateFor(state.ticker, state.order) || debateFor(state.ticker, "base"); }
+
+  function debateHead(d) {
+    return h("div", {}, h("p", { "class": "round-title", text: d.name + ", 10-K filed " + d.filingDate }),
+      h("p", { "class": "muted", style: "font-size:14px", text: d.bullFirst ? "The bull speaks first in each round; the bear replies." : "The bear speaks first in each round; the bull replies." }));
+  }
+
   function renderDebate() {
-    var d = debateFor(state.ticker, state.order) || debateFor(state.ticker, "base");
+    stopReplay();
+    $("#panel").className = "panel";
+    var d = currentDebate();
     var t = $("#transcript");
     t.replaceChildren();
-    t.append(h("div", {}, h("p", { "class": "round-title", text: d.name + ", 10-K filed " + d.filingDate }),
-      h("p", { "class": "muted", style: "font-size:14px", text: d.bullFirst ? "The bull speaks first in each round; the bear replies." : "The bear speaks first in each round; the bull replies." })));
+    t.append(debateHead(d));
     d.rounds.forEach(function (r) {
       var order = d.bullFirst ? ["bull", "bear"] : ["bear", "bull"];
       t.append(h("div", {}, h("p", { "class": "round-title", text: "Round " + r.round }),
@@ -334,6 +342,175 @@
     });
     renderPanel(d);
   }
+
+  // ======================================================================
+  // Replay: plays a saved debate back turn by turn and shows each quote check
+  // as it happens. Everything comes from the saved data; nothing is called live.
+  // ======================================================================
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var rp = { steps: [], i: 0, timer: null, active: false, playing: false, done: false, speed: 1, follow: true, checked: 0, total: 0, ok: 0, round: 0, rounds: 0 };
+
+  function clip(s, n, fromEnd) {
+    if (s.length <= n) return s;
+    return fromEnd ? s.slice(s.length - n) : s.slice(0, n);
+  }
+
+  function follow(el) {
+    if (!rp.follow || !el) return;
+    var gap = el.getBoundingClientRect().bottom - (window.innerHeight - 28);
+    if (gap > 0) window.scrollBy({ top: gap + 70, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  function typeInto(get, text, perChunk, ms, steps) {
+    var words = text.split(" ");
+    var n = reduceMotion ? words.length : perChunk;
+    for (var k = 0; k < words.length; k += n) {
+      steps.push([ms, (function (end) { return function () { get().textContent = words.slice(0, end).join(" "); }; })(Math.min(words.length, k + n))]);
+    }
+  }
+
+  function buildSteps(d, t) {
+    var steps = [];
+    var order = d.bullFirst ? ["bull", "bear"] : ["bear", "bull"];
+    d.rounds.forEach(function (r) {
+      var wrap;
+      steps.push([700, function () {
+        rp.round = r.round; updateStatus();
+        wrap = h("div", {}, h("p", { "class": "round-title", text: "Round " + r.round }));
+        t.append(wrap); follow(wrap);
+      }]);
+      order.forEach(function (side, idx) {
+        var turn = r[side], art, sub, argP, list;
+        steps.push([500, function () {
+          sub = h("span", { "class": "sub", text: "speaking…" });
+          argP = h("p", { "class": "arg" });
+          list = h("ul", { "class": "claims" });
+          art = h("article", { "class": "turn live enter" },
+            h("div", { "class": "who" }, h("span", { "class": "side-dot " + side }), SIDE_NAME[side] + " analyst", sub), argP, list);
+          wrap.append(art); follow(art);
+        }]);
+        typeInto(function () { return argP; }, turn.argument, 4, 45, steps);
+        turn.claims.forEach(function (c) {
+          var li, txt, tools, quote;
+          steps.push([450, function () {
+            txt = h("p", { "class": "text" }); tools = h("div", { "class": "tools" });
+            li = h("li", { "class": "claim enter" }, h("div", { "class": "row" }, txt, tools));
+            list.append(li); follow(li);
+          }]);
+          typeInto(function () { return txt; }, c.claim, 4, 40, steps);
+          steps.push([300, function () { quote = h("p", { "class": "quote" }); li.append(quote); }]);
+          typeInto(function () { return quote; }, "“" + c.quote + "”", 6, 30, steps);
+          steps.push([450, function () {
+            tools.append(h("span", { "class": "badge wait" }, icon("circle-notch spin"), "Checking the filing…"));
+            follow(li);
+          }]);
+          steps.push([850, function () {
+            tools.replaceChildren(badge(c));
+            tools.firstChild.classList.add("pop");
+            var found = h("div", { "class": "found enter" },
+              h("div", { "class": "cap", text: c.verified ? "Found in the filing"
+                : c.ctx ? "Not verified. Closest passage in the filing, match " + Math.round(c.score) + " of 100"
+                : "Not verified. No close passage in the filing." }));
+            if (c.ctx) found.append(h("p", { "class": "quote" }, "…" + clip(c.ctx.pre, 140, true) + " ", h("mark", { text: c.ctx.match }), " " + clip(c.ctx.post, 110, false) + "…"));
+            li.append(found);
+            rp.checked++; if (c.verified) rp.ok++;
+            updateStatus(); follow(li);
+          }]);
+        });
+        steps.push([500, function () {
+          sub.textContent = idx === 0 ? "opens the round" : "replies";
+          art.classList.remove("live");
+        }]);
+      });
+    });
+    steps.push([900, function () {
+      renderPanel(d);
+      $("#panel").classList.add("enter");
+      rp.done = true; rp.playing = false;
+      renderBar();
+      follow($("#panel"));
+    }]);
+    return steps;
+  }
+
+  function schedule() {
+    if (rp.timer) clearTimeout(rp.timer);
+    rp.timer = null;
+    if (!rp.active || !rp.playing || rp.i >= rp.steps.length) return;
+    rp.timer = setTimeout(function () {
+      rp.timer = null;
+      var s = rp.steps[rp.i++];
+      s[1]();
+      schedule();
+    }, rp.steps[rp.i][0] / rp.speed);
+  }
+
+  function stopReplay() {
+    if (rp.timer) clearTimeout(rp.timer);
+    rp.timer = null; rp.active = false; rp.playing = false; rp.done = false; rp.steps = [];
+    var host = $("#replay-bar");
+    if (host) renderBar();
+  }
+
+  function startReplay() {
+    var d = currentDebate();
+    stopReplay();
+    var t = $("#transcript");
+    t.replaceChildren(debateHead(d));
+    var panel = $("#panel");
+    panel.className = "panel";
+    panel.replaceChildren(h("div", { "class": "card" }, h("h3", { text: "The judge's verdict" }),
+      h("p", { "class": "muted", text: "The judge reads the whole debate first. The verdict appears when the replay ends." })));
+    var total = 0;
+    d.rounds.forEach(function (r) { total += r.bull.claims.length + r.bear.claims.length; });
+    rp.total = total; rp.checked = 0; rp.ok = 0; rp.round = 0; rp.rounds = d.rounds.length;
+    rp.active = true; rp.playing = true; rp.done = false; rp.i = 0; rp.follow = true;
+    rp.steps = buildSteps(d, t);
+    renderBar();
+    schedule();
+  }
+
+  function updateStatus() {
+    var s = $("#rp-status");
+    if (!s) return;
+    s.textContent = (rp.round ? "Round " + rp.round + " of " + rp.rounds + ". " : "") + "Quotes checked: " + rp.checked + " of " + rp.total + (rp.checked ? ", " + rp.ok + " found in the filing" : "");
+  }
+
+  function renderBar() {
+    var bar = $("#replay-bar");
+    bar.replaceChildren();
+    bar.classList.toggle("on", rp.active);
+    if (!rp.active) {
+      bar.append(
+        h("button", { "class": "btn", type: "button", on: { click: startReplay } }, icon("play"), "Watch this debate"),
+        h("span", { "class": "hint", text: "Plays the saved debate back and shows each quote being checked. Nothing is called live." }));
+      return;
+    }
+    var playBtn = h("button", { "class": "icon-btn", type: "button", "aria-label": rp.done ? "Replay again" : rp.playing ? "Pause" : "Play",
+      on: { click: function () {
+        if (rp.done) { startReplay(); return; }
+        rp.playing = !rp.playing; schedule(); renderBar();
+      } } }, icon(rp.done ? "arrow-counter-clockwise" : rp.playing ? "pause" : "play"));
+    var speeds = h("div", { "class": "chips", role: "group", "aria-label": "Replay speed" }, [1, 2, 4].map(function (v) {
+      return h("button", { "class": "chip", type: "button", "aria-pressed": String(rp.speed === v), text: v + "x",
+        on: { click: function () { rp.speed = v; schedule(); renderBar(); } } });
+    }));
+    var auto = h("button", { "class": "chip", type: "button", "aria-pressed": String(rp.follow), text: "Auto-scroll",
+      on: { click: function () { rp.follow = !rp.follow; renderBar(); } } });
+    var skip = h("button", { "class": "chip", type: "button", text: rp.done ? "Show full transcript" : "Skip to end", on: { click: renderDebate } });
+    bar.append(playBtn, speeds, auto, skip, h("span", { id: "rp-status", "class": "rp-status", role: "status" }));
+    if (rp.done) $("#rp-status").textContent = "Replay finished. " + rp.ok + " of " + rp.total + " quotes found in the filing.";
+    else updateStatus();
+  }
+
+  ["wheel", "touchmove"].forEach(function (ev) {
+    window.addEventListener(ev, function () {
+      if (rp.active && rp.follow) { rp.follow = false; if ($("#replay-bar")) renderBar(); }
+    }, { passive: true });
+  });
+
+  var heroReplay = $("#hero-replay");
+  if (heroReplay) heroReplay.addEventListener("click", function () { setTimeout(startReplay, 60); });
 
   renderFilters();
   renderDebate();
