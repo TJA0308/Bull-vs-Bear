@@ -80,6 +80,14 @@ def test_gives_up_after_the_last_attempt(monkeypatch):
         llm.ask_llm("s", [{"role": "user", "content": "x"}], model=MODEL)
 
 
+def test_daily_quota_fails_fast_without_retrying(monkeypatch):
+    daily = FakeResp(429, text='{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}')
+    calls = fake_post(monkeypatch, [daily, good()])
+    with pytest.raises(RuntimeError, match="daily quota"):
+        llm.ask_llm("s", [{"role": "user", "content": "x"}], model=MODEL)
+    assert len(calls) == 1
+
+
 def test_other_errors_are_not_retried(monkeypatch):
     calls = fake_post(monkeypatch, [FakeResp(400, text="bad request")])
     with pytest.raises(RuntimeError, match="400"):

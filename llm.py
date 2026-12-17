@@ -89,6 +89,9 @@ def _call_gemini(model, system, messages, max_tokens):
     url = GEMINI_URL.format(model=model)
     for attempt in range(GEMINI_ATTEMPTS):
         resp = requests.post(url, headers=headers, json=body, timeout=180)
+        if resp.status_code == 429 and "PerDay" in resp.text:
+            # A per-day quota will not clear in seconds, so retrying only wastes time.
+            raise RuntimeError(f"Gemini daily quota used up (HTTP 429): {resp.text[:700]}")
         if resp.status_code in GEMINI_RETRY_STATUS and attempt < GEMINI_ATTEMPTS - 1:
             wait = GEMINI_BACKOFF * 2 ** attempt
             print(f"  [llm] Gemini HTTP {resp.status_code}, retrying in {wait}s")
