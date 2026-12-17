@@ -93,6 +93,22 @@ def test_judge_verdict_follows_the_preset_rule():
     assert judge_verdict(-15) == "inconclusive"
 
 
+def test_three_way_uses_common_debates_and_the_preset_rule():
+    from bias import three_way
+    a = {"base": {"AAPL": [scored("bear", -3)] * 3, "MSFT": [scored("bear", -2)] * 3, "KO": [scored("bear", -1)] * 3}}
+    b = {"base": {"AAPL": [scored("bull", 2)] * 3, "MSFT": [scored("bear", -1)] * 3}}          # no KO: dropped
+    c = {"base": {"AAPL": [scored("bear", -2)] * 3, "MSFT": [scored("bear", -2)] * 3, "KO": [scored("bear", -1)] * 3}}
+    t = three_way([("first", a), ("second", b), ("third", c)])
+    assert t["debates"] == 2
+    rows = {r["name"]: r for r in t["rows"]}
+    assert rows["first"]["bear_share"] == 100.0 and "shift_from_first" not in rows["first"]
+    assert rows["second"]["bear_share"] == 50.0
+    assert rows["second"]["shift_from_first"] == 50.0 and rows["second"]["verdict_vs_first"] == "judge-driven"
+    assert rows["third"]["verdict_vs_first"] == "not judge-driven"
+    assert t["spread"] == 50.0
+    assert three_way([("first", a), ("empty", {})]) is None
+
+
 def test_compare_judges_reports_shift_and_paired_directions():
     from bias import compare_judges
     base = {"base": {"AAPL": [scored("bear", -3)] * 3, "MSFT": [scored("bear", -2)] * 3}}

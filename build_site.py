@@ -263,13 +263,8 @@ def _counts_and_margin(runs_by_ticker):
             "meanMargin": round(st.mean(r["margin"] for r in runs), 2)}
 
 
-def judges_summary(other_model="claude-sonnet-5-5"):
-    """Phase B: the same saved debates judged by two models (speaking order), or None."""
-    first = bias.load_results(bias.CHRONO_PATH)
-    second = bias.load_results(bias.chrono_path(other_model))
-    comp = bias.compare_judges(first, second)
-    if comp is None:
-        return None
+def _judge_setups(first, second):
+    """Per setup, the counts and margins of two judges on the debates both judged."""
     setups = {}
     for key, name in (("base", "base"), ("bearFirst", "bear-first")):
         a, b = first.get(name, {}), second.get(name, {})
@@ -277,11 +272,42 @@ def judges_summary(other_model="claude-sonnet-5-5"):
         if common:
             setups[key] = {"first": _counts_and_margin({t: a[t] for t in common}),
                            "second": _counts_and_margin({t: b[t] for t in common})}
-    return {"firstModel": bias.MODEL, "secondModel": other_model, "setups": setups,
+    return setups
+
+
+# Judges from other model families (Phase E), each compared with the first judge.
+# Skipped quietly until their results file exists.
+EXTRA_JUDGES = ["gemini-3.8-flash"]
+
+
+def extra_judges_summary(first):
+    out = []
+    for model in EXTRA_JUDGES:
+        comp = bias.compare_judges(first, bias.load_results(bias.chrono_path(model)))
+        if comp is None:
+            continue
+        other = bias.load_results(bias.chrono_path(model))
+        out.append({"model": model, "setups": _judge_setups(first, other), "debates": comp["debates"],
+                    "bearShare": comp["bear_share_other"], "meanMargin": comp["mean_margin_other"],
+                    "shiftPoints": comp["shift_points"], "verdict": comp["verdict"],
+                    "kinder": comp["debates_other_kinder_to_bull"], "harsher": comp["debates_other_harsher_on_bull"]})
+    return out
+
+
+def judges_summary(other_model="claude-sonnet-5-5"):
+    """Phase B: the same saved debates judged by two models (speaking order), or None.
+    `extra` lists any further judges from other model families (Phase E)."""
+    first = bias.load_results(bias.CHRONO_PATH)
+    second = bias.load_results(bias.chrono_path(other_model))
+    comp = bias.compare_judges(first, second)
+    if comp is None:
+        return None
+    return {"firstModel": bias.MODEL, "secondModel": other_model, "setups": _judge_setups(first, second),
             "debates": comp["debates"], "shiftPoints": comp["shift_points"], "verdict": comp["verdict"],
             "kinder": comp["debates_other_kinder_to_bull"], "harsher": comp["debates_other_harsher_on_bull"],
             "bearBase": comp["bear_share_base"], "bearOther": comp["bear_share_other"],
-            "bigRule": bias.DRIFT_BIG}
+            "bigRule": bias.DRIFT_BIG, "smallRule": bias.DRIFT_SMALL,
+            "extra": extra_judges_summary(first)}
 
 
 def noise_summary():

@@ -565,7 +565,9 @@
   }
 
   function modelName(id) {
-    var parts = String(id).replace(/^claude-/, "").split("-");
+    var s = String(id);
+    if (s.indexOf("gemini-") === 0) return "Gemini " + s.slice(7).split("-").map(function (p) { return /^\d/.test(p) ? p : cap(p); }).join(" ");
+    var parts = s.replace(/^claude-/, "").split("-");
     return cap(parts[0]) + (parts.length > 1 ? " " + parts.slice(1).join(".") : "");
   }
   function asSeg(c) { return { counts: c.counts, summary: { debates: c.debates, judgments: c.judgments } }; }
@@ -576,18 +578,21 @@
     if (!J) return;
     host.hidden = false;
     var a = modelName(J.firstModel), b = modelName(J.secondModel);
+    var extra = J.extra || [];
     var names = { base: "bull speaks first", bearFirst: "bear speaks first" };
     var keys = Object.keys(J.setups);
+    var judgeList = [a, b].concat(extra.map(function (e) { return modelName(e.model); }));
     function rows() {
       var out = [];
       keys.forEach(function (k) {
         out.push({ label: a + ", " + names[k], c: J.setups[k].first }, { label: b + ", " + names[k], c: J.setups[k].second });
+        extra.forEach(function (e) { if (e.setups[k]) out.push({ label: modelName(e.model) + ", " + names[k], c: e.setups[k].second }); });
       });
       return out;
     }
     mountChart(host, {
       title: "Does it matter which model judges?",
-      sub: "The same " + J.debates + " saved debates, judged in speaking order by " + a + " and by " + b + ". The debates are identical; only the judge changes.",
+      sub: "The same " + J.debates + " saved debates, judged in speaking order by " + judgeList.slice(0, -1).join(", ") + " and " + judgeList[judgeList.length - 1] + ". The debates are identical; only the judge changes.",
       draw: function (body) { rows().forEach(function (r) { body.append(segRow(r.label, asSeg(r.c))); }); },
       table: function () {
         return { head: ["Judge and setup", "Judgments", "Bull wins", "Tie", "Bear wins", "Mean margin (30-pt scale)"],
@@ -601,7 +606,15 @@
       text: "On the same debates, the bear's share of judgments went from " + Math.round(J.bearBase) + "% under " + a + " to " + Math.round(J.bearOther) + "% under " + b +
         " (a " + Math.round(J.shiftPoints) + "-point drop, past the " + J.bigRule + "-point line fixed before the run). " + b + " scored the bull higher in " + J.kinder + " of " + J.debates +
         " debates and lower in " + J.harsher + ". The average margin even changes sign, from " + sgn(m0.first.meanMargin, 2) + " to " + sgn(m0.second.meanMargin, 2) +
-        " points out of 30 in the original setup. So the judge model matters a lot. What this cannot show is which judge is right, since no answer key exists, and both are Claude models." }));
+        " points out of 30 in the original setup. So the judge model matters a lot. " +
+        extra.map(function (e) {
+          var n = modelName(e.model);
+          var rule = e.verdict === "judge-driven" ? "so it does not share " + a + "'s bear edge (a " + Math.round(e.shiftPoints) + "-point drop, past the " + J.bigRule + "-point line)"
+            : e.verdict === "not judge-driven" ? "within " + J.smallRule + " points of " + a + ", so the bear edge is not special to " + a + " or to Claude models"
+            : "a " + Math.round(Math.abs(e.shiftPoints)) + "-point difference from " + a + ", which the rule fixed in advance calls inconclusive";
+          return "A judge from another model family, " + n + ", gave the bear " + Math.round(e.bearShare) + "% on the same debates (average margin " + sgn(e.meanMargin, 2) + "), " + rule + ". ";
+        }).join("") +
+        "What this cannot show is which judge is right, since no answer key exists" + (extra.length ? ", or what happens with debates not written by a Claude model." : ", and both are Claude models.") }));
   }
 
   // Phase C: the same companies debated again from scratch.

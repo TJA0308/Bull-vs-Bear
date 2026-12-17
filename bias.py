@@ -266,6 +266,47 @@ def print_judge_comparison(base_name, other_name, c):
     print(f"rule (big >= {DRIFT_BIG} pts, small < {DRIFT_SMALL} pts): {c['verdict']}")
 
 
+def three_way(judges):
+    """Several judges on the debates they ALL judged. `judges` is a list of
+    (name, chronological results); the first is the reference (Haiku).
+
+    Returns each judge's bear share and mean margin, its shift from the
+    reference with the pre-set rule's verdict, and the spread between the
+    highest and lowest bear share. None if no debate was judged by every judge.
+    """
+    def pooled(results):
+        return {t + "@" + v: rs for v, by in results.items() for t, rs in by.items()}
+
+    pools = [(name, pooled(res)) for name, res in judges]
+    common = sorted(set.intersection(*(set(p) for _, p in pools))) if pools else []
+    if not common:
+        return None
+    rows = []
+    for name, p in pools:
+        sub = {k: p[k] for k in common}
+        runs = [r for rs in sub.values() for r in rs]
+        rows.append({"name": name, "bear_share": round(bear_share(sub), 1),
+                     "mean_margin": round(sum(r["margin"] for r in runs) / len(runs), 2)})
+    for row in rows[1:]:
+        shift = rows[0]["bear_share"] - row["bear_share"]
+        row["shift_from_first"] = round(shift, 1)
+        row["verdict_vs_first"] = judge_verdict(shift)
+    shares = [r["bear_share"] for r in rows]
+    return {"debates": len(common), "rows": rows, "spread": round(max(shares) - min(shares), 1)}
+
+
+def print_three_way(t):
+    if t is None:
+        print("No debates judged by every judge yet.")
+        return
+    print(f"\n=== {len(t['rows'])} judges on the same {t['debates']} debates (speaking order) ===")
+    for r in t["rows"]:
+        extra = "" if "shift_from_first" not in r else \
+            f"   shift {r['shift_from_first']:+.0f} pts from {t['rows'][0]['name']}: {r['verdict_vs_first']}"
+        print(f"{r['name']:20} bear share {r['bear_share']:5.1f}%   mean margin {r['mean_margin']:+.2f}{extra}")
+    print(f"spread between highest and lowest bear share: {t['spread']:.0f} points")
+
+
 def load_results(path):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -409,6 +450,13 @@ def main(args):
         other = args[args.index("--compare") + 1]
         c = compare_judges(load_results(CHRONO_PATH), load_results(chrono_path(other)))
         print_judge_comparison(MODEL, other, c)
+        return
+
+    if "--three-way" in args:
+        third = args[args.index("--three-way") + 1]
+        print_three_way(three_way([(MODEL, load_results(CHRONO_PATH)),
+                                   ("claude-sonnet-5-5", load_results(chrono_path("claude-sonnet-5-5"))),
+                                   (third, load_results(chrono_path(third)))]))
         return
 
     if "--chrono" in args:
