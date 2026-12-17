@@ -567,6 +567,7 @@
   function modelName(id) {
     var s = String(id);
     if (s.indexOf("gemini-") === 0) return "Gemini " + s.slice(7).split("-").map(function (p) { return /^\d/.test(p) ? p : cap(p); }).join(" ");
+    if (s === "openai/gpt-oss-120b") return "gpt-oss-120b (open-weight)";
     var parts = s.replace(/^claude-/, "").split("-");
     return cap(parts[0]) + (parts.length > 1 ? " " + parts.slice(1).join(".") : "");
   }

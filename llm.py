@@ -6,6 +6,8 @@ add logging, or switch providers, this is the only file to touch.
 Claude models go through the Anthropic SDK. Gemini models (ids starting with
 "gemini-") go through Google's REST API with `requests`, so no extra package is
 needed; GEMINI_API_KEY is read only when a Gemini model is actually used.
+Open-weight models hosted by Groq (the ids in GROQ_MODELS) go through Groq's
+OpenAI-compatible REST API the same way; GROQ_API_KEY is read only when one is used.
 """
 import json
 import os
@@ -35,6 +37,11 @@ PRICES = {
     "claude-sonnet-5-5": (2.00, 10.00),
     "gemini-3.8-flash": (0.75, 3.75),
     "gemini-4-hydrogen": (1.50, 7.50),
+    # openai/gpt-oss-120b on Groq: the newest rate I found ($0.33 in / $0.71 out,
+    # a Dec 2026 report of Groq's price page) comes from a secondary source and is
+    # unverified; earlier listings said $0.15 / $0.60. The free tier charges nothing,
+    # so this only sizes the "paid-equivalent" cost in the log.
+    "openai/gpt-oss-120b": (0.33, 0.71),
 }
 
 # Running totals for the whole process, so a debate can report its cost.
@@ -48,8 +55,22 @@ GEMINI_BACKOFF = 5                 # seconds; doubles each retry (5, 10, 20, 40)
 GEMINI_RETRY_STATUS = (429, 500, 502, 503, 504)
 
 
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS = {"openai/gpt-oss-120b"}   # open-weight models served by Groq
+GROQ_REASONING_EFFORT = "low"           # same spirit as effort "low" for the Claude calls
+GROQ_THINKING_HEADROOM = 4000           # reasoning tokens count toward the completion limit
+GROQ_ATTEMPTS = 5
+GROQ_BACKOFF = 5                        # seconds; doubles each retry
+GROQ_RETRY_STATUS = (429, 500, 502, 503, 504)
+GROQ_MAX_WAIT = 90                      # never sleep longer than this on one retry
+
+
 def is_gemini(model):
     return model.startswith("gemini-")
+
+
+def is_groq(model):
+    return model in GROQ_MODELS
 
 
 def _call_anthropic(model, system, messages, max_tokens):
@@ -122,6 +143,64 @@ def _call_gemini(model, system, messages, max_tokens):
     return text, usage.get("promptTokenCount", 0), out_tokens
 
 
+def _groq_is_daily_limit(text):
+    """True when a 429 says a per-day limit (requests or tokens) is used up."""
+    low = text.lower()
+    return "per day" in low or "(rpd)" in low or "(tpd)" in low
+
+
+def _call_groq(model, system, messages, max_tokens):
+    """One Groq request over its OpenAI-compatible REST API.
+
+    Returns (text, input_tokens, output_tokens). completion_tokens already
+    includes the model's reasoning tokens.
+    """
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise RuntimeError("GROQ_API_KEY is not set; add it to .env to use a Groq model")
+    body = {
+        "model": model,
+        "messages": [{"role": "system", "content": system}] + [
+            {"role": m["role"], "content": m["content"]} for m in messages
+        ],
+        "max_completion_tokens": max_tokens + GROQ_THINKING_HEADROOM,
+        "reasoning_effort": GROQ_REASONING_EFFORT,
+    }
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    for attempt in range(GROQ_ATTEMPTS):
+        resp = requests.post(GROQ_URL, headers=headers, json=body, timeout=180)
+        if resp.status_code == 429 and _groq_is_daily_limit(resp.text):
+            # A per-day limit will not clear in seconds, so retrying only wastes time.
+            raise RuntimeError(f"Groq daily limit used up (HTTP 429): {resp.text[:700]}")
+        if resp.status_code in GROQ_RETRY_STATUS and attempt < GROQ_ATTEMPTS - 1:
+            wait = GROQ_BACKOFF * 2 ** attempt
+            try:                                   # a per-minute limit says how long to wait
+                wait = max(wait, float(resp.headers.get("retry-after", 0)))
+            except (AttributeError, TypeError, ValueError):
+                pass
+            wait = min(wait, GROQ_MAX_WAIT)
+            print(f"  [llm] Groq HTTP {resp.status_code}, retrying in {wait:g}s")
+            time.sleep(wait)
+            continue
+        break
+    if resp.status_code != 200:
+        raise RuntimeError(f"Groq HTTP {resp.status_code}: {resp.text[:300]}")
+
+    data = resp.json()
+    choices = data.get("choices") or []
+    if not choices:
+        raise RuntimeError("Groq returned no reply")
+    choice = choices[0]
+    finish = choice.get("finish_reason", "")
+    if finish == "length":
+        raise RuntimeError("Reply was cut off at max_tokens; raise the limit")
+    text = (choice.get("message") or {}).get("content") or ""
+    if not text.strip():
+        raise RuntimeError(f"Groq returned an empty reply (finish_reason {finish or 'none'})")
+    usage = data.get("usage") or {}
+    return text, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+
+
 def ask_llm(system, messages, max_tokens=4000, model=None):
     """Send one request. Returns the reply text.
 
@@ -136,7 +215,12 @@ def ask_llm(system, messages, max_tokens=4000, model=None):
     if model not in PRICES:
         raise ValueError(f"No price known for {model!r}; add it to PRICES in llm.py")
     price_in, price_out = PRICES[model]
-    call = _call_gemini if is_gemini(model) else _call_anthropic
+    if is_gemini(model):
+        call = _call_gemini
+    elif is_groq(model):
+        call = _call_groq
+    else:
+        call = _call_anthropic
     text, tokens_in, tokens_out = call(model, system, messages, max_tokens)
 
     cost = (tokens_in * price_in + tokens_out * price_out) / 1_000_000

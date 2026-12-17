@@ -145,6 +145,12 @@ def test_default_judge_keeps_the_original_results_file():
     assert chrono_path("claude-sonnet-5-5") != CHRONO_PATH
 
 
+def test_slash_in_a_model_id_does_not_make_a_folder():
+    from bias import chrono_path
+    p = chrono_path("openai/gpt-oss-120b")
+    assert p.replace("\\", "/") == "results/chronological_openai_gpt-oss-120b.json"
+
+
 def test_chronological_run_saves_results_and_never_touches_debate_files(tmp_path, monkeypatch):
     """Regression: a loop variable once shadowed the results path, so the run
     overwrote every saved debate file with the results."""

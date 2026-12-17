@@ -51,14 +51,24 @@ shared by the whole Claude family could not show up. Phase E re-judges the same
   the 3.8-flash partial numbers, which is a small weakness: they covered 4
   debates and were inconclusive under the rule.
 
+  Second model note, written before any Groq call: gemini-4-hydrogen also hit a
+  free-tier daily quota after 4 debates (12 judgments; Hydrogen 83% bear vs
+  Haiku 67% on those 4, inconclusive under the rule, Sonnet 0% on the same 4).
+  Those are NOT used either. The judge is now openai/gpt-oss-120b, an open-weight
+  model served by Groq, chosen because it is a different family from both Claude
+  and Gemini and its free tier needs no card. The thresholds above did not
+  change. This is a second switch made after seeing partial numbers (4 debates
+  each time), so the choice of judge is not fully blind; the rule's thresholds
+  were never touched.
+
   Caveats fixed in advance: one draw of debates; the debates were written by a
   Claude model, so a judge may favor its own family's writing; this tests one
-  Gemini model, not "non-Claude models" in general; and there is still no ground
-  truth, so the result says which judges agree, not which is right.
+  non-Claude model, not "non-Claude models" in general; and there is still no
+  ground truth, so the result says which judges agree, not which is right.
 
-  python bias.py --chrono --judge-model <gemini id>    # runs the 96 judgments
-  python bias.py --compare <gemini id>                 # vs Haiku, no API calls
-  python bias.py --three-way <gemini id>               # all three judges, no API calls
+  python bias.py --chrono --judge-model <model id>    # runs the 96 judgments
+  python bias.py --compare <model id>                 # vs Haiku, no API calls
+  python bias.py --three-way <model id>               # all three judges, no API calls
 """
 import glob
 import json
@@ -120,7 +130,8 @@ def chrono_path(model=None):
     judge (the debaters' own model) keeps the original file name."""
     if model is None or model == MODEL:
         return CHRONO_PATH
-    return os.path.join("results", f"chronological_{model}.json")
+    safe = model.replace("/", "_")      # e.g. "openai/gpt-oss-120b" must not become a folder
+    return os.path.join("results", f"chronological_{safe}.json")
 
 
 def judge_in_speaking_order(debate, model=None):

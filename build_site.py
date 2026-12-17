@@ -277,7 +277,7 @@ def _judge_setups(first, second):
 
 # Judges from other model families (Phase E), each compared with the first judge.
 # Skipped quietly until their results file exists.
-EXTRA_JUDGES = ["gemini-4-hydrogen"]
+EXTRA_JUDGES = ["openai/gpt-oss-120b"]
 
 
 def extra_judges_summary(first):
