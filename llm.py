@@ -28,10 +28,13 @@ MODEL = "claude-haiku-5-5"
 # from 2027-01-01. Output includes thinking tokens. The free tier charges nothing
 # (and Google may use free-tier content to improve its products); the cost shown
 # in the log is what the same tokens would cost on the paid tier.
+# gemini-4-hydrogen: paid-tier $1.50 in / $7.50 out, same checked date; its free
+# tier is also free of charge.
 PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
     "gemini-3.8-flash": (0.75, 3.75),
+    "gemini-4-hydrogen": (1.50, 7.50),
 }
 
 # Running totals for the whole process, so a debate can report its cost.

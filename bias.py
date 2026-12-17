@@ -28,7 +28,7 @@ PHASE E, a judge from another model family. RULE FIXED BEFORE ANY CALL TO IT.
 Phase B varied the judge between two Claude models (Haiku, Sonnet), so a bias
 shared by the whole Claude family could not show up. Phase E re-judges the same
 32 saved debates, in speaking order, 3 judgments each, with one Gemini model
-(the id and prices are recorded in llm.py). Only the judge changes.
+(the id and prices are recorded in llm.py; see the model note below). Only the judge changes.
 
   Apply the Phase B rule unchanged, comparing the new judge with Haiku:
     shift = Haiku bear share minus new judge's bear share, in points.
@@ -42,6 +42,14 @@ shared by the whole Claude family could not show up. Phase E re-judges the same
   Also reported, not part of the rule: bear share and mean margin (bull minus
   bear, 30-point scale) for all three judges, the spread between the highest and
   lowest bear share, and per-debate direction against Haiku.
+
+  Model note, written before the run: the first choice, gemini-3.8-flash, has a
+  free-tier limit of 20 requests a day, so only 4 of its 32 debates (12
+  judgments, inconclusive on 4 debates) were collected before the limit hit.
+  Those are NOT used. The judge is gemini-4-hydrogen instead, which has its own
+  quota. The thresholds above did not change. The switch was made after seeing
+  the 3.8-flash partial numbers, which is a small weakness: they covered 4
+  debates and were inconclusive under the rule.
 
   Caveats fixed in advance: one draw of debates; the debates were written by a
   Claude model, so a judge may favor its own family's writing; this tests one
