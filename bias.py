@@ -22,6 +22,35 @@ listed first is not the side that spoke first. --chrono is the clean
 counterpart: the judge always reads the debate in the order it happened, so
 any preference for a side cannot come from a reply appearing before the
 argument it answers.
+
+PHASE E, a judge from another model family. RULE FIXED BEFORE ANY CALL TO IT.
+
+Phase B varied the judge between two Claude models (Haiku, Sonnet), so a bias
+shared by the whole Claude family could not show up. Phase E re-judges the same
+32 saved debates, in speaking order, 3 judgments each, with one Gemini model
+(the id and prices are recorded in llm.py). Only the judge changes.
+
+  Apply the Phase B rule unchanged, comparing the new judge with Haiku:
+    shift = Haiku bear share minus new judge's bear share, in points.
+      shift >= DRIFT_BIG (20)         -> "judge-driven": this judge does NOT share
+                                         Haiku's bear edge.
+      |shift| < DRIFT_SMALL (10)      -> "not judge-driven": this judge agrees
+                                         with Haiku, so the edge is not special to
+                                         Haiku or to the Claude family.
+      anything else (including a shift of -10 or lower: more bear than Haiku)
+                                      -> "inconclusive".
+  Also reported, not part of the rule: bear share and mean margin (bull minus
+  bear, 30-point scale) for all three judges, the spread between the highest and
+  lowest bear share, and per-debate direction against Haiku.
+
+  Caveats fixed in advance: one draw of debates; the debates were written by a
+  Claude model, so a judge may favor its own family's writing; this tests one
+  Gemini model, not "non-Claude models" in general; and there is still no ground
+  truth, so the result says which judges agree, not which is right.
+
+  python bias.py --chrono --judge-model <gemini id>    # runs the 96 judgments
+  python bias.py --compare <gemini id>                 # vs Haiku, no API calls
+  python bias.py --three-way <gemini id>               # all three judges, no API calls
 """
 import glob
 import json
