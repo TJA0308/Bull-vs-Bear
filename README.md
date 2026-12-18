@@ -63,7 +63,17 @@ Sonnet scored the bull higher in **28 of 32 debates** and lower in 3. Per criter
 | Logic | -0.57 | +0.16 |
 | Responsiveness | -0.98 | +0.43 |
 
-**What this does not say.** Neither judge is "right": there is no ground truth for which side is correct, and Sonnet now leans slightly bull. Both judges are Claude models, so a bias shared by the whole model family is not tested. Thirty-two debates is a small sample, though a 35-point shift in 28 of 32 is not noise.
+**What this does not say.** Neither judge is "right": there is no ground truth for which side is correct, and Sonnet now leans slightly bull. Both judges are Claude models, so a bias shared by the whole model family is not tested (see the third judge below). Thirty-two debates is a small sample, though a 35-point shift in 28 of 32 is not noise.
+
+**A third judge from another family (Phase E).** The same 32 debates went to `openai/gpt-oss-120b`, an open-weight model served by Groq, under the same rule: shift = Haiku's bear share minus the new judge's.
+
+| | Haiku 5.5 | Sonnet 5.5 | gpt-oss-120b |
+|---|---|---|---|
+| Bear's share of verdicts | 65% | 29% | **49%** |
+| Mean margin, bull minus bear (30-point scale) | -1.88 | +0.55 | -0.73 |
+| Shift from Haiku | | +35 points, judge-driven | **+16 points, inconclusive** |
+
+The new judge sits between the two Claude judges: it gives the bear less than Haiku does (kinder to the bull in 22 of 32 debates, harsher in 10) but far more than Sonnet. The spread between the highest and lowest judge is 35 points. So the bear's edge is not specific to Haiku, since a non-Claude judge also leaned bear, but it is not a stable property of the debates either, because the judges disagree by tens of points. The rule's answer is **inconclusive**, and I do not read more into it than that. Caveats fixed in advance: one draw of Claude-written debates, one non-Claude model, and no ground truth. The judge was also picked after two free Gemini models ran out of daily quota on a few debates (those partial numbers are not used); the thresholds never changed. The full story is in the `bias.py` docstring.
 
 ### 2. Part of the bear's edge is the debate format
 
@@ -208,6 +218,8 @@ The SEC requires the `User-Agent` to identify you and asks for no more than abou
 | Judge saved debates in speaking order (Haiku) | `python bias.py --chrono` | about 4 cents (96 calls) |
 | Judge them with another model | `python bias.py --chrono --judge-model claude-sonnet-5-5` | about 80 cents |
 | Compare two judges' saved results | `python bias.py --compare claude-sonnet-5-5` | free |
+| Judge them with a non-Claude model (needs `GROQ_API_KEY`) | `python bias.py --chrono --judge-model openai/gpt-oss-120b` | free tier, about 8 cents at paid rates |
+| Compare all three judges | `python bias.py --three-way openai/gpt-oss-120b` | free |
 | Re-print the Phase D repeat-draw results | `python phase_d.py --report` | free |
 | Re-score the claim-support check against the saved labels | `python claim_support.py --report` | free |
 | Rebuild the site data | `python build_site.py` | free |
@@ -261,7 +273,7 @@ New here? Read in this order:
 ├── debates/            one JSON per ticker, plus variants/bear-first/
 ├── results/            saved bias, judge, repeat-draw and claim-support results
 ├── docs/               the animated SVGs used in this README
-├── tests/              83 pytest tests, none call the API
+├── tests/              108 pytest tests, none call an API
 ├── scripts/            check_key.py (one tiny real call to verify the API key), label.html (button page for hand labelling)
 ├── data/               cached filings and extracted text (git-ignored)
 └── .github/workflows/  tests.yml (pytest on every PR and push), pages.yml (deploy site)
@@ -273,7 +285,7 @@ New here? Read in this order:
 - **ETFs and foreign filers** have no 10-K, so the lookup raises an error.
 - Section extraction uses regular expressions on the filing text, so unusual layouts may need pattern tweaks.
 - **Small samples.** Sixteen companies; treat every percentage as a rough estimate.
-- **Same-family judging.** Debaters and both judges are Claude models.
+- **Mostly same-family judging.** The debaters and two of the three judges are Claude models. The one non-Claude judge (gpt-oss-120b) is a single model on a single draw, and its result was inconclusive.
 
 ## Roadmap
 
@@ -289,7 +301,8 @@ New here? Read in this order:
 - [x] Model check of claim support against hand labels (dropped: failed its pre-set rule)
 - [ ] Redo the claim-support test with more pairs and a second labeller
 - [ ] Repeat the bear-first setup and the Sonnet judging the same way
-- [ ] A third judge, to separate model size from model family
+- [x] A third judge from another family (Phase E): gpt-oss-120b, inconclusive under the pre-set rule
+- [ ] More non-Claude judges, to say whether the spread between judges is about size or family
 - [ ] Refresh debates when a new 10-K appears
 
 ## License
