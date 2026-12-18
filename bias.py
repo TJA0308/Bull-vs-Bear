@@ -66,6 +66,13 @@ shared by the whole Claude family could not show up. Phase E re-judges the same
   non-Claude model, not "non-Claude models" in general; and there is still no
   ground truth, so the result says which judges agree, not which is right.
 
+  RESULT (openai/gpt-oss-120b, all 96 judgments, 0 failures, free tier): bear
+  share 49% vs Haiku 65%, a shift of +16 points, so the rule says INCONCLUSIVE.
+  Mean margin -0.73 (Haiku -1.88, Sonnet +0.55); kinder to the bull than Haiku
+  in 22 debates, harsher in 10; spread across the three judges 35 points. The
+  bear's lean is not special to Haiku, but the judges disagree by tens of points,
+  so no more is claimed.
+
   python bias.py --chrono --judge-model <model id>    # runs the 96 judgments
   python bias.py --compare <model id>                 # vs Haiku, no API calls
   python bias.py --three-way <model id>               # all three judges, no API calls
