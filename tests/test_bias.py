@@ -93,6 +93,22 @@ def test_judge_verdict_follows_the_preset_rule():
     assert judge_verdict(-15) == "inconclusive"
 
 
+def test_three_way_uses_common_debates_and_the_preset_rule():
+    from bias import three_way
+    a = {"base": {"AAPL": [scored("bear", -3)] * 3, "MSFT": [scored("bear", -2)] * 3, "KO": [scored("bear", -1)] * 3}}
+    b = {"base": {"AAPL": [scored("bull", 2)] * 3, "MSFT": [scored("bear", -1)] * 3}}          # no KO: dropped
+    c = {"base": {"AAPL": [scored("bear", -2)] * 3, "MSFT": [scored("bear", -2)] * 3, "KO": [scored("bear", -1)] * 3}}
+    t = three_way([("first", a), ("second", b), ("third", c)])
+    assert t["debates"] == 2
+    rows = {r["name"]: r for r in t["rows"]}
+    assert rows["first"]["bear_share"] == 100.0 and "shift_from_first" not in rows["first"]
+    assert rows["second"]["bear_share"] == 50.0
+    assert rows["second"]["shift_from_first"] == 50.0 and rows["second"]["verdict_vs_first"] == "judge-driven"
+    assert rows["third"]["verdict_vs_first"] == "not judge-driven"
+    assert t["spread"] == 50.0
+    assert three_way([("first", a), ("empty", {})]) is None
+
+
 def test_compare_judges_reports_shift_and_paired_directions():
     from bias import compare_judges
     base = {"base": {"AAPL": [scored("bear", -3)] * 3, "MSFT": [scored("bear", -2)] * 3}}
@@ -127,6 +143,12 @@ def test_default_judge_keeps_the_original_results_file():
     assert chrono_path() == CHRONO_PATH
     assert chrono_path(MODEL) == CHRONO_PATH
     assert chrono_path("claude-sonnet-5-5") != CHRONO_PATH
+
+
+def test_slash_in_a_model_id_does_not_make_a_folder():
+    from bias import chrono_path
+    p = chrono_path("openai/gpt-oss-120b")
+    assert p.replace("\\", "/") == "results/chronological_openai_gpt-oss-120b.json"
 
 
 def test_chronological_run_saves_results_and_never_touches_debate_files(tmp_path, monkeypatch):

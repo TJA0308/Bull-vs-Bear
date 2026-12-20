@@ -13,6 +13,26 @@ def test_judges_summary_matches_phase_b():
     assert second["counts"]["bear"] < first["counts"]["bear"]
 
 
+def test_extra_judges_are_optional_and_shaped_like_the_others(tmp_path, monkeypatch):
+    import json
+    import bias
+    first = bias.load_results(bias.CHRONO_PATH)
+    # no results file for the extra judge: nothing is added, Phase B output is unchanged
+    assert build_site.extra_judges_summary(first) == [] or all("model" in e for e in build_site.extra_judges_summary(first))
+    # a fake extra judge that calls every judgment a bull win
+    fake = {v: {t: [{"winner": "bull", "margin": 3, "scores": r["scores"]} for r in runs]
+                for t, runs in by.items()} for v, by in first.items()}
+    path = tmp_path / "chrono_fake.json"
+    path.write_text(json.dumps(fake), encoding="utf-8")
+    monkeypatch.setattr(build_site, "EXTRA_JUDGES", ["fake-judge"])
+    monkeypatch.setattr(bias, "chrono_path", lambda m=None: str(path) if m == "fake-judge" else bias.CHRONO_PATH)
+    extra = build_site.extra_judges_summary(first)
+    assert len(extra) == 1 and extra[0]["model"] == "fake-judge"
+    assert extra[0]["bearShare"] == 0 and extra[0]["verdict"] == "judge-driven"
+    assert extra[0]["debates"] == 32 and set(extra[0]["setups"]) == {"base", "bearFirst"}
+    assert build_site.judges_summary()["extra"][0]["model"] == "fake-judge"
+
+
 def test_noise_summary_reports_unreadable_input_test():
     n = build_site.noise_summary()
     assert n["debates"] == 16

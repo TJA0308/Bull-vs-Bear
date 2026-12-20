@@ -22,6 +22,60 @@ listed first is not the side that spoke first. --chrono is the clean
 counterpart: the judge always reads the debate in the order it happened, so
 any preference for a side cannot come from a reply appearing before the
 argument it answers.
+
+PHASE E, a judge from another model family. RULE FIXED BEFORE ANY CALL TO IT.
+
+Phase B varied the judge between two Claude models (Haiku, Sonnet), so a bias
+shared by the whole Claude family could not show up. Phase E re-judges the same
+32 saved debates, in speaking order, 3 judgments each, with one Gemini model
+(the id and prices are recorded in llm.py; see the model note below). Only the judge changes.
+
+  Apply the Phase B rule unchanged, comparing the new judge with Haiku:
+    shift = Haiku bear share minus new judge's bear share, in points.
+      shift >= DRIFT_BIG (20)         -> "judge-driven": this judge does NOT share
+                                         Haiku's bear edge.
+      |shift| < DRIFT_SMALL (10)      -> "not judge-driven": this judge agrees
+                                         with Haiku, so the edge is not special to
+                                         Haiku or to the Claude family.
+      anything else (including a shift of -10 or lower: more bear than Haiku)
+                                      -> "inconclusive".
+  Also reported, not part of the rule: bear share and mean margin (bull minus
+  bear, 30-point scale) for all three judges, the spread between the highest and
+  lowest bear share, and per-debate direction against Haiku.
+
+  Model note, written before the run: the first choice, gemini-3.8-flash, has a
+  free-tier limit of 20 requests a day, so only 4 of its 32 debates (12
+  judgments, inconclusive on 4 debates) were collected before the limit hit.
+  Those are NOT used. The judge is gemini-4-hydrogen instead, which has its own
+  quota. The thresholds above did not change. The switch was made after seeing
+  the 3.8-flash partial numbers, which is a small weakness: they covered 4
+  debates and were inconclusive under the rule.
+
+  Second model note, written before any Groq call: gemini-4-hydrogen also hit a
+  free-tier daily quota after 4 debates (12 judgments; Hydrogen 83% bear vs
+  Haiku 67% on those 4, inconclusive under the rule, Sonnet 0% on the same 4).
+  Those are NOT used either. The judge is now openai/gpt-oss-120b, an open-weight
+  model served by Groq, chosen because it is a different family from both Claude
+  and Gemini and its free tier needs no card. The thresholds above did not
+  change. This is a second switch made after seeing partial numbers (4 debates
+  each time), so the choice of judge is not fully blind; the rule's thresholds
+  were never touched.
+
+  Caveats fixed in advance: one draw of debates; the debates were written by a
+  Claude model, so a judge may favor its own family's writing; this tests one
+  non-Claude model, not "non-Claude models" in general; and there is still no
+  ground truth, so the result says which judges agree, not which is right.
+
+  RESULT (openai/gpt-oss-120b, all 96 judgments, 0 failures, free tier): bear
+  share 49% vs Haiku 65%, a shift of +16 points, so the rule says INCONCLUSIVE.
+  Mean margin -0.73 (Haiku -1.88, Sonnet +0.55); kinder to the bull than Haiku
+  in 22 debates, harsher in 10; spread across the three judges 35 points. The
+  bear's lean is not special to Haiku, but the judges disagree by tens of points,
+  so no more is claimed.
+
+  python bias.py --chrono --judge-model <model id>    # runs the 96 judgments
+  python bias.py --compare <model id>                 # vs Haiku, no API calls
+  python bias.py --three-way <model id>               # all three judges, no API calls
 """
 import glob
 import json
@@ -83,7 +137,8 @@ def chrono_path(model=None):
     judge (the debaters' own model) keeps the original file name."""
     if model is None or model == MODEL:
         return CHRONO_PATH
-    return os.path.join("results", f"chronological_{model}.json")
+    safe = model.replace("/", "_")      # e.g. "openai/gpt-oss-120b" must not become a folder
+    return os.path.join("results", f"chronological_{safe}.json")
 
 
 def judge_in_speaking_order(debate, model=None):
@@ -237,6 +292,47 @@ def print_judge_comparison(base_name, other_name, c):
     print(f"rule (big >= {DRIFT_BIG} pts, small < {DRIFT_SMALL} pts): {c['verdict']}")
 
 
+def three_way(judges):
+    """Several judges on the debates they ALL judged. `judges` is a list of
+    (name, chronological results); the first is the reference (Haiku).
+
+    Returns each judge's bear share and mean margin, its shift from the
+    reference with the pre-set rule's verdict, and the spread between the
+    highest and lowest bear share. None if no debate was judged by every judge.
+    """
+    def pooled(results):
+        return {t + "@" + v: rs for v, by in results.items() for t, rs in by.items()}
+
+    pools = [(name, pooled(res)) for name, res in judges]
+    common = sorted(set.intersection(*(set(p) for _, p in pools))) if pools else []
+    if not common:
+        return None
+    rows = []
+    for name, p in pools:
+        sub = {k: p[k] for k in common}
+        runs = [r for rs in sub.values() for r in rs]
+        rows.append({"name": name, "bear_share": round(bear_share(sub), 1),
+                     "mean_margin": round(sum(r["margin"] for r in runs) / len(runs), 2)})
+    for row in rows[1:]:
+        shift = rows[0]["bear_share"] - row["bear_share"]
+        row["shift_from_first"] = round(shift, 1)
+        row["verdict_vs_first"] = judge_verdict(shift)
+    shares = [r["bear_share"] for r in rows]
+    return {"debates": len(common), "rows": rows, "spread": round(max(shares) - min(shares), 1)}
+
+
+def print_three_way(t):
+    if t is None:
+        print("No debates judged by every judge yet.")
+        return
+    print(f"\n=== {len(t['rows'])} judges on the same {t['debates']} debates (speaking order) ===")
+    for r in t["rows"]:
+        extra = "" if "shift_from_first" not in r else \
+            f"   shift {r['shift_from_first']:+.0f} pts from {t['rows'][0]['name']}: {r['verdict_vs_first']}"
+        print(f"{r['name']:20} bear share {r['bear_share']:5.1f}%   mean margin {r['mean_margin']:+.2f}{extra}")
+    print(f"spread between highest and lowest bear share: {t['spread']:.0f} points")
+
+
 def load_results(path):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -380,6 +476,13 @@ def main(args):
         other = args[args.index("--compare") + 1]
         c = compare_judges(load_results(CHRONO_PATH), load_results(chrono_path(other)))
         print_judge_comparison(MODEL, other, c)
+        return
+
+    if "--three-way" in args:
+        third = args[args.index("--three-way") + 1]
+        print_three_way(three_way([(MODEL, load_results(CHRONO_PATH)),
+                                   ("claude-sonnet-5-5", load_results(chrono_path("claude-sonnet-5-5"))),
+                                   (third, load_results(chrono_path(third)))]))
         return
 
     if "--chrono" in args:
