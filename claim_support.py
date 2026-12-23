@@ -48,8 +48,8 @@ RESULT (run 2026-11-26; 40 pairs labelled by hand and committed before the model
   Verdict under the rule: DROP. The layer is not shown on the site.
 
   Post-hoc, not part of the rule: the model called 9 of the 10 hand-built mismatches
-  "no", but the human labels called 6 of those 10 "partly" or "yes" (3 each; 5 of the 9 the model called "no") (for example a
-  free-cash-flow table against a claim about segment EBIT). The human labels look
+  "no", but the human labels called 6 of those 10 "partly" or "yes" (3 each), including 5 of the 9 the model
+  called "no" (for example a free-cash-flow table against a claim about segment EBIT). The human labels look
   noisy or loose, and 40 pairs is small, so the test says "not shown to agree with
   these labels", not "the idea fails". Thresholds and verdict were not changed
   after seeing the result.

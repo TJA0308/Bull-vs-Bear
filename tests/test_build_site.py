@@ -53,7 +53,6 @@ def test_repeats_summary_matches_phase_d():
 
 def test_a_missing_cached_filing_is_downloaded_by_its_saved_accession_not_the_latest(tmp_path, monkeypatch):
     """After a company files a new 10-K, the saved debate's older one must still be fetchable."""
-    import fetch
     asked = {}
     monkeypatch.setattr(build_site, "get_cik", lambda t: "0000000001")
     monkeypatch.setattr(build_site, "get_10k_by_accession",

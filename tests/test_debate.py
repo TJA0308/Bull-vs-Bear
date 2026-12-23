@@ -110,5 +110,8 @@ def test_format_transcript_lists_the_chosen_side_first_in_every_round():
 
 
 def test_the_command_line_saves_to_scratch_not_the_committed_debates():
+    import inspect
     assert debate.SCRATCH_DIR != debate.DEBATE_DIR
     assert debate.SCRATCH_DIR.startswith(debate.DEBATE_DIR)
+    main_block = inspect.getsource(debate).split('if __name__ == "__main__":')[1]
+    assert "save_debate(debate, SCRATCH_DIR)" in main_block

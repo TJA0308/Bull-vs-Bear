@@ -293,7 +293,7 @@
     panel.append(h("div", { "class": "card" },
       h("h3", { text: "The judge's verdict" }),
       h("div", { "class": "verdict" }, h("span", { "class": "side-dot " + w }), VERDICT[w] || w),
-      h("p", { "class": "reason", text: j.reasoning })));
+      h("p", { "class": "reason", text: j.reasoning || "" })));
 
     var chartHost = h("div", { "class": "chart-card" });
     panel.append(chartHost);
