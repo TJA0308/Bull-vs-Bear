@@ -194,6 +194,8 @@ def test_labelling_server_serves_pairs_and_saves_labels(tmp_path):
     import urllib.error
     import urllib.request
     from http.server import HTTPServer
+    # Ignore HTTP(S)_PROXY: this talks to 127.0.0.1 only, and a proxy would break it.
+    urllib.request.install_opener(urllib.request.build_opener(urllib.request.ProxyHandler({})))
     path = sheet(tmp_path)
     server = HTTPServer(("127.0.0.1", 0), cs.make_handler(path))
     threading.Thread(target=server.serve_forever, daemon=True).start()

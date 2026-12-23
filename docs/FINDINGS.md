@@ -41,7 +41,7 @@ The new judge sits between the two Claude judges: it gives the bear less than Ha
 
 ## 2. Part of the bear's edge is the debate format
 
-When the bull speaks first, the bear always replies last. In that setup the "responsiveness" gap between the sides is large (-1.12). When the bear speaks first it nearly vanishes (-0.19). A smaller evidence and logic gap stays either way (about -0.3 to -0.4).
+When the bull speaks first, the bear always replies last. The "responsiveness" gap between the sides (bull minus bear, in points) is -1.10 in that setup and -0.85 when the bear speaks first, over 48 judgments each. (An earlier read of the 16 single saved verdicts gave -1.12 against -0.19, which made the drop look larger than it is.) So the format explains only a small part of the edge. The evidence and logic gaps stay about the same either way (about -0.3 and -0.6).
 
 ## 3. It is not an artifact of how the transcript was listed
 
@@ -75,8 +75,8 @@ Each debate was judged 3 times with bull listed first and 3 times with bear list
 
 <img src="quote-check.svg" alt="Three quotes: a real one verified, one with a changed number rejected, and a fabricated one not verified" width="880">
 
-- **190 of 192 quotes (99.0%)** were found in the filing. The two misses scored 72 and 82 against a pass mark of 90. Fabricated quotes scored 54 to 63, and quotes from the wrong company never passed.
-- **The fuzzy score cannot see a changed figure.** With one digit changed in the 98 quotes that contain a number, every one still scored 90 or more. So the checker also requires every number in the quote to appear in the part of the filing it matched. That rejects all 98, and none of the 192 real verdicts changed.
+- **190 of 192 quotes (99.0%)** were found in the filing. The two misses scored 72 and 82 against a pass mark of 90. Pasting the same 192 quotes against another company's filing never passed (best score 88.3, none verified).
+- **The fuzzy score cannot see a changed figure.** Of the 127 quotes that contain a number, 98 could be tested by changing the last digit of the first number (the other 29 start with a number that ends in a comma or period, which the test skips). All 98 still scored 90 or more. So the checker also requires every number in the quote to appear in the part of the filing it matched. That rejects all 98, and none of the 192 real verdicts changed.
 - **Limit:** it still accepts a one-word wording change (91% of quotes with a word swapped). A verified quote proves the words are in the filing, not that they support the claim.
 
 ## 5. One debate per company is too noisy to pin down the bear's share
@@ -112,5 +112,5 @@ The code checker proves a quote's words are in the filing, not that they back th
 
 **Verdict under the pre-set rule: dropped.** It is not on the site. Cost $0.003.
 
-- **Why this number should be read with care:** the model labelled 9 of the 10 hand-built mismatches "no", yet my labels called 5 of those 10 "partly" or "yes", including a free-cash-flow table against a claim about segment EBIT. So either some of my labels are wrong or my labelling was too loose, and 40 pairs is a very small test. The result says the check was not shown to agree with these labels, not that the idea is bad.
+- **Why this number should be read with care:** the model labelled 9 of the 10 hand-built mismatches "no", yet my labels called 6 of those 10 "partly" or "yes" (5 of the 9 the model called "no"), including a free-cash-flow table against a claim about segment EBIT. So either some of my labels are wrong or my labelling was too loose, and 40 pairs is a very small test. The result says the check was not shown to agree with these labels, not that the idea is bad.
 - **Not changed after seeing it:** the thresholds and the verdict stay as committed.

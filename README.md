@@ -25,7 +25,7 @@
 - **What:** a bull agent and a bear agent debate one of 16 large companies using only its 10-K (Risk Factors and MD&A). A judge scores the debate.
 - **Grounded:** every quote is checked by code, not by a model. 190 of 192 quotes were real, and the checker rejects altered numbers.
 - **Tested:** the judge is treated as the thing under test. Swapping the judge model moved the bear's share of wins from 65% to 29%.
-- **Honest:** each experiment's decision rule was committed before the run, and a test that failed its own rule was dropped, not rescued.
+- **Honest:** each experiment's decision rule was committed before the run, and a test that failed its own rule was dropped, not rescued. (Phase E's judge model changed twice after partial results; that is disclosed.)
 
 ## Results
 
@@ -60,21 +60,16 @@ To run your own debates (Python 3.11+; CI runs 3.11 and 3.13):
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m pytest                   # 108 tests, none call an API
+cp .env.example .env               # then fill in your keys (the file is git-ignored)
+python -m pytest                   # 126 tests, none call an API
 
 python fetch.py NVDA               # download the 10-K, extract Items 1A and 7
-python debate.py NVDA              # run one debate (about 1.5 cents)
+python debate.py NVDA              # run one debate (about 2 cents)
 ```
 
-Create a git-ignored `.env` in the project root:
+`.env` needs `ANTHROPIC_API_KEY` and `SEC_USER_AGENT` (your name and email: the SEC requires the `User-Agent` to identify you and asks for no more than about 10 requests per second). `GROQ_API_KEY` is only for the non-Claude judge. Windows PowerShell: `Copy-Item .env.example .env`.
 
-```text
-ANTHROPIC_API_KEY=your-key
-SEC_USER_AGENT=Your Name your-email@example.com
-GROQ_API_KEY=your-key              # only for the non-Claude judge
-```
-
-The SEC requires the `User-Agent` to identify you and asks for no more than about 10 requests per second.
+`python debate.py` saves to `debates/scratch/` (git-ignored), so trying it never overwrites the committed debates that the experiments and the site read.
 
 <details>
 <summary><b>All commands</b></summary>
@@ -84,7 +79,7 @@ The SEC requires the `User-Agent` to identify you and asks for no more than abou
 | Goal | Command | Cost |
 |---|---|---|
 | Download a 10-K and extract the two sections | `python fetch.py NVDA` | free |
-| Run one debate and save it | `python debate.py AAPL` | about 1.5 cents (5 calls) |
+| Run one debate and save it to `debates/scratch/` | `python debate.py AAPL` | about 2 cents (5 calls) |
 | Run the tests | `python -m pytest` | free |
 | Re-print the listing-order bias report | `python bias.py --report` | free |
 | Judge saved debates in speaking order (Haiku) | `python bias.py --chrono` | about 4 cents (96 calls) |
@@ -111,7 +106,7 @@ round 2: bull speaks
 round 2: bear speaks
 judge deliberates
 
-saved debates\AAPL.json
+saved debates\scratch\AAPL.json
 winner: tie  scores: {'bull': {'evidence': 8, 'logic': 7, 'responsiveness': 7}, 'bear': {'evidence': 7, 'logic': 7, 'responsiveness': 8}}
 citations verified: 12/12 (bull 6/6, bear 6/6)
 cost: $0.0154 over 5 calls
@@ -179,7 +174,7 @@ New here? Read in this order: [`citations.py`](citations.py) (the quote checker,
 ├── debates/            one JSON per ticker, plus variants/ for each experiment
 ├── results/            saved bias, judge, repeat-draw and claim-support results
 ├── docs/               FINDINGS.md, the demo GIF and the SVGs used here
-├── tests/              108 pytest tests, none call an API
+├── tests/              126 pytest tests, none call an API
 ├── scripts/            check_key.py, label.html (hand-labelling page)
 ├── data/               cached filings and extracted text (git-ignored)
 └── .github/workflows/  tests.yml (pytest on PRs and pushes), pages.yml (deploy site)

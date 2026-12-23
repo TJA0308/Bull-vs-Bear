@@ -293,7 +293,7 @@
     panel.append(h("div", { "class": "card" },
       h("h3", { text: "The judge's verdict" }),
       h("div", { "class": "verdict" }, h("span", { "class": "side-dot " + w }), VERDICT[w] || w),
-      h("p", { "class": "reason", text: j.reasoning })));
+      h("p", { "class": "reason", text: j.reasoning || "" })));
 
     var chartHost = h("div", { "class": "chart-card" });
     panel.append(chartHost);
@@ -995,9 +995,10 @@
       list.append(h("li", { "class": "step" }, h("h3", { text: s.t }), right));
     });
 
+    var extraJudges = (D.bias.judges && D.bias.judges.extra) || [];
     var limits = [
       ["A small test", cap(word(m.debates)) + " companies, one debate each per setup." + (D.bias.noise ? " Debating the same companies again moved the bear's share of judgments by " + Math.round(D.bias.noise.noiseGap) + " points, so each percentage is one draw, not a precise measurement." + (D.bias.repeats ? " Across " + word(D.bias.repeats.nFull) + " repeats of the same input, the bear's share ranged from " + Math.min.apply(null, D.bias.repeats.bearShare.full) + "% to " + Math.max.apply(null, D.bias.repeats.bearShare.full) + "%." : "") : " The percentages are rough estimates, not precise measurements.")],
-      ["One model family", "The debaters are " + modelName(D.model) + (D.bias.judges ? ", and the two judges compared are " + modelName(D.bias.judges.firstModel) + " and " + modelName(D.bias.judges.secondModel) : ", and so is the judge") + ". All Claude models, so a bias shared across the family is untested, and there is no answer key to say which judge is right."],
+      ["Mostly one model family", "The debaters are " + modelName(D.model) + (D.bias.judges ? ", and the judges compared are " + modelName(D.bias.judges.firstModel) + " and " + modelName(D.bias.judges.secondModel) + (extraJudges.length ? " (both Claude) and " + extraJudges.map(function (e) { return modelName(e.model); }).join(", ") : "") : ", and so is the judge") + ". " + (extraJudges.length ? "Only one judge is from outside the Claude family, on one draw, and its result was inconclusive, so a bias shared across the family is not settled" : "All Claude models, so a bias shared across the family is untested") + ", and there is no answer key to say which judge is right."],
       ["Listing order scrambles the dialogue", "When the judge lists the side that spoke second first, it reads a reply before the argument it answers. The listing-order results mix pure position bias with that effect." + (D.bias.chrono ? " Re-judging the debates in speaking order gave similar bear shares, so this did not create the bear's edge." : "")],
       ["Quotes are checked, not claims", "The checker proves the words (and numbers) are in the filing. It cannot tell whether the quote really supports the claim built on it, and a one-word wording change can still pass."],
       ["Banks are skipped", "Banks such as JPMorgan keep their MD&A in a separate exhibit, so the extractor rejects them instead of guessing."],
@@ -1061,7 +1062,7 @@
       h("h3", { text: "Run it yourself" }),
       h("p", { text: "The page above shows saved results. To debate any company that files a 10-K, run it on your own computer. You need Python 3.11 or newer and your own Anthropic API key. One debate costs about $" + D.meta.costPerDebate.toFixed(2) + "." }),
       h("pre", { "class": "cmds", tabindex: "0", text: cmds }),
-      h("div", { "class": "cmd-tools" }, copy, status, h("a", { href: D.repo + "#run-it", "class": "more" }, "Full instructions in the README")));
+      h("div", { "class": "cmd-tools" }, copy, status, h("a", { href: D.repo + "#quick-start", "class": "more" }, "Full instructions in the README")));
   })();
 
   // ---------- links, stamp ----------

@@ -81,7 +81,6 @@ Usage:
     python phase_d.py full-3          # run one new draw
     python phase_d.py --report        # analyze saved results, no API calls
 """
-import json
 import os
 import statistics as st
 import sys
@@ -244,6 +243,9 @@ if __name__ == "__main__":
     if "--report" in args:
         report()
         sys.exit()
+    bad_flags = [a for a in args if a.startswith("-") and a != "--report"]
+    if bad_flags:
+        sys.exit(f"Unknown option {bad_flags[0]!r}. Use --report, or name a draw.")
     names = [a for a in args if not a.startswith("-")] or list(NEW_DRAWS)
     unknown = [n for n in names if n not in NEW_DRAWS]
     if unknown:
