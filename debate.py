@@ -13,6 +13,9 @@ from fetch import get_sections
 from llm import MODEL, ask_llm, parse_json, totals
 
 DEBATE_DIR = "debates"
+# `python debate.py TICKER` saves here, not in DEBATE_DIR, so trying the tool
+# can never overwrite the committed debates that the experiments and the site read.
+SCRATCH_DIR = os.path.join(DEBATE_DIR, "scratch")
 
 OUTPUT_FORMAT = """Reply with ONLY a JSON object and nothing else:
 {
@@ -78,6 +81,35 @@ def parse_turn(reply):
         if not (isinstance(c, dict) and isinstance(c.get("claim"), str) and isinstance(c.get("quote"), str)):
             raise ValueError('every claim needs a string "claim" and a string "quote"')
     return turn
+
+
+CRITERIA = ("evidence", "logic", "responsiveness")
+
+
+def parse_verdict(reply):
+    """Parse the judge's reply and check its shape.
+
+    Raises ValueError (so the caller can retry) unless the winner is bull, bear
+    or tie and both sides have exactly the three criteria, each scored 1 to 10.
+    Without this, a winner spelled "Bear" would silently count as not-bear in
+    every share calculation, and an extra score key would inflate a margin.
+    """
+    verdict = parse_json(reply)
+    if not isinstance(verdict, dict):
+        raise ValueError("the verdict must be a JSON object")
+    if verdict.get("winner") not in ("bull", "bear", "tie"):
+        raise ValueError('"winner" must be "bull", "bear" or "tie"')
+    scores = verdict.get("scores")
+    if not isinstance(scores, dict):
+        raise ValueError('"scores" must be an object')
+    for side in ("bull", "bear"):
+        s = scores.get(side)
+        if not isinstance(s, dict) or set(s) != set(CRITERIA):
+            raise ValueError(f'"scores.{side}" must have exactly {", ".join(CRITERIA)}')
+        for name, value in s.items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 1 <= value <= 10:
+                raise ValueError(f'"scores.{side}.{name}" must be a number from 1 to 10')
+    return verdict
 
 
 class Agent:
@@ -176,12 +208,13 @@ def judge(rounds, first="bull", model=None):
     messages = [{"role": "user", "content": f"DEBATE TRANSCRIPT:\n\n{transcript}\nJudge this debate."}]
     reply = ask_llm(JUDGE_SYSTEM, messages, model=model)
     try:
-        return parse_json(reply)
-    except ValueError:
+        return parse_verdict(reply)
+    except ValueError as error:
         # One retry with the bad reply in history, like the debaters get.
         messages.append({"role": "assistant", "content": reply})
-        messages.append({"role": "user", "content": "That was not valid JSON. Reply with ONLY the JSON object."})
-        return parse_json(ask_llm(JUDGE_SYSTEM, messages, model=model))
+        messages.append({"role": "user", "content": f"That verdict was not usable ({str(error)[:200]}). "
+                                                    "Reply with ONLY the JSON object in the required format."})
+        return parse_verdict(ask_llm(JUDGE_SYSTEM, messages, model=model))
 
 
 BALANCED_WORDS = 2500  # per section, in the "balanced" input mode
@@ -265,7 +298,7 @@ if __name__ == "__main__":
     rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 
     debate = run_debate(ticker, rounds)
-    path = save_debate(debate)
+    path = save_debate(debate, SCRATCH_DIR)
 
     c, j, u = debate["citations"], debate["judge"], debate["usage"]
     print(f"\nsaved {path}")

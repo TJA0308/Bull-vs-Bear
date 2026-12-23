@@ -49,3 +49,15 @@ def test_repeats_summary_matches_phase_d():
     assert r["input"] == "not input-driven"
     assert r["fullMean"] + r["fullHalf"] < 0
     assert abs(r["effect"]) + r["effectHalf"] < r["effectPoints"]
+
+
+def test_a_missing_cached_filing_is_downloaded_by_its_saved_accession_not_the_latest(tmp_path, monkeypatch):
+    """After a company files a new 10-K, the saved debate's older one must still be fetchable."""
+    import fetch
+    asked = {}
+    monkeypatch.setattr(build_site, "get_cik", lambda t: "0000000001")
+    monkeypatch.setattr(build_site, "get_10k_by_accession",
+                        lambda cik, acc: asked.setdefault("filing", {"accession": acc, "document": "old.htm", "date": "d"}))
+    monkeypatch.setattr(build_site, "get_filing_html", lambda t, cik, filing: asked.setdefault("html_for", filing["accession"]))
+    build_site.download_saved_filing("ZZZ", "0001-26-000001")
+    assert asked["html_for"] == "0001-26-000001"

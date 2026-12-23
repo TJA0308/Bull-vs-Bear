@@ -9,14 +9,26 @@ from dotenv import load_dotenv
 load_dotenv()
 
 HEADERS = {"User-Agent": os.getenv("SEC_USER_AGENT")}
+TIMEOUT = 30  # seconds; without one a stalled connection would hang forever
+
+
+def sec_get(url):
+    """GET a sec.gov URL with the required User-Agent and a timeout.
+
+    The SEC answers 403 to a request with no identifying User-Agent, which looks
+    like a bug in this code, so say what is actually missing.
+    """
+    if not HEADERS["User-Agent"]:
+        raise RuntimeError('SEC_USER_AGENT is not set. Put SEC_USER_AGENT="Your Name you@example.com" '
+                           "in a .env file (the SEC requires requests to identify you).")
+    response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+    response.raise_for_status()  # stop with a clear error on 403/404/etc.
+    return response
 
 
 def get_cik(ticker):
     """Turn a ticker (e.g. 'AAPL') into a 10-digit, zero-padded CIK string."""
-    url = "https://www.sec.gov/files/company_tickers.json"
-    response = requests.get(url, headers=HEADERS)
-    response.raise_for_status()  # stop with a clear error on 403/404/etc.
-    data = response.json()
+    data = sec_get("https://www.sec.gov/files/company_tickers.json").json()
 
     for company in data.values():
         if company["ticker"].upper() == ticker.upper():
@@ -27,22 +39,33 @@ def get_cik(ticker):
 
 def get_latest_10k(cik):
     """Find the newest 10-K for a CIK. Returns accession, document and date."""
-    url = f"https://data.sec.gov/submissions/CIK{cik}.json"
-    response = requests.get(url, headers=HEADERS)
-    response.raise_for_status()
-    recent = response.json()["filings"]["recent"]
+    for filing in _recent_10ks(cik):
+        return filing  # newest first, so the first one is the latest
+    raise ValueError(f"No 10-K found for CIK {cik}")
 
+
+def get_10k_by_accession(cik, accession):
+    """Find one specific 10-K by accession number, even after a newer one exists.
+
+    `build_site.py` needs the exact filing the agents read, not today's latest.
+    """
+    for filing in _recent_10ks(cik):
+        if filing["accession"] == accession:
+            return filing
+    raise ValueError(f"10-K {accession} not found in the recent filings of CIK {cik}")
+
+
+def _recent_10ks(cik):
+    """Yield every 10-K in the company's recent filings, newest first."""
+    recent = sec_get(f"https://data.sec.gov/submissions/CIK{cik}.json").json()["filings"]["recent"]
     # recent holds parallel lists: index i across all of them is one filing.
-    # Lists are newest first, so the first 10-K we hit is the latest.
     for i, form in enumerate(recent["form"]):
         if form == "10-K":
-            return {
+            yield {
                 "accession": recent["accessionNumber"][i],
                 "document": recent["primaryDocument"][i],
                 "date": recent["filingDate"][i],
             }
-
-    raise ValueError(f"No 10-K found for CIK {cik}")
 
 
 def build_filing_url(cik, filing):
@@ -68,8 +91,7 @@ def get_filing_html(ticker, cik, filing):
         with open(cache_path, encoding="utf-8") as f:
             return f.read()
 
-    response = requests.get(build_filing_url(cik, filing), headers=HEADERS)
-    response.raise_for_status()
+    response = sec_get(build_filing_url(cik, filing))
     with open(cache_path, "w", encoding="utf-8") as f:
         f.write(response.text)
     return response.text

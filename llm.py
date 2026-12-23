@@ -5,7 +5,9 @@ add logging, or switch providers, this is the only file to touch.
 
 Claude models go through the Anthropic SDK. Gemini models (ids starting with
 "gemini-") go through Google's REST API with `requests`, so no extra package is
-needed; GEMINI_API_KEY is read only when a Gemini model is actually used.
+needed; GEMINI_API_KEY is read only when a Gemini model is actually used. This path
+is kept for the record but unused: two free Gemini models ran out of daily quota
+before finishing, so no saved result comes from them (see the bias.py docstring).
 Open-weight models hosted by Groq (the ids in GROQ_MODELS) go through Groq's
 OpenAI-compatible REST API the same way; GROQ_API_KEY is read only when one is used.
 """

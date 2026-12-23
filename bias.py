@@ -456,7 +456,18 @@ def print_report(results):
             print(f"{t:7}  {bf:24}  {rf}")
 
 
+FLAGS = {"--variant", "--judge-model", "--compare", "--three-way", "--chrono", "--report"}
+USAGE = ("usage: python bias.py [--variant NAME] [TICKER ...]   run the listing-order test\n"
+         "       python bias.py --report                        re-print a saved report\n"
+         "       python bias.py --chrono [--judge-model ID] [--report]\n"
+         "       python bias.py --compare ID | --three-way ID")
+
+
 def main(args):
+    # Refuse unknown flags up front. Otherwise a typo such as --help would be read as
+    # a ticker, fail, and write an "error" entry into the committed results file.
+    if any(a.startswith("-") and a not in FLAGS for a in args):
+        sys.exit(USAGE)
     # --variant NAME picks the experiment (default "base"); the rest are tickers.
     variant = "base"
     if "--variant" in args:

@@ -48,7 +48,7 @@ RESULT (run 2026-11-26; 40 pairs labelled by hand and committed before the model
   Verdict under the rule: DROP. The layer is not shown on the site.
 
   Post-hoc, not part of the rule: the model called 9 of the 10 hand-built mismatches
-  "no", but the human labels called 5 of those 10 "partly" or "yes" (for example a
+  "no", but the human labels called 6 of those 10 "partly" or "yes" (3 each; 5 of the 9 the model called "no") (for example a
   free-cash-flow table against a claim about segment EBIT). The human labels look
   noisy or loose, and 40 pairs is small, so the test says "not shown to agree with
   these labels", not "the idea fails". Thresholds and verdict were not changed
@@ -368,9 +368,10 @@ def run():
 
 
 def make_sample():
-    if os.path.exists(LABELS_PATH) and any(
-            (r.get("label") or "").strip() for r in csv.DictReader(open(LABELS_PATH, encoding="utf-8-sig"))):
-        sys.exit(f"{LABELS_PATH} already has labels; not overwriting it.")
+    if os.path.exists(LABELS_PATH):
+        with open(LABELS_PATH, encoding="utf-8-sig") as f:
+            if any((r.get("label") or "").strip() for r in csv.DictReader(f)):
+                sys.exit(f"{LABELS_PATH} already has labels; not overwriting it.")
     items = build_sample(load_pairs())
     os.makedirs("results", exist_ok=True)
     with open(SAMPLE_PATH, "w", encoding="utf-8") as f:

@@ -197,6 +197,9 @@ if __name__ == "__main__":
     if "--report" in args:
         report()
         sys.exit()
+    bad_flags = [a for a in args if a.startswith("-") and a != "--report"]
+    if bad_flags:
+        sys.exit(f"Unknown option {bad_flags[0]!r}. Use --report, or name a condition.")
     names = [a for a in args if not a.startswith("-")] or list(CONDITIONS)
     unknown = [n for n in names if n not in CONDITIONS]
     if unknown:

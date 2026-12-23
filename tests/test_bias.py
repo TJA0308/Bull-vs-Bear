@@ -181,3 +181,15 @@ def test_chronological_run_saves_results_and_never_touches_debate_files(tmp_path
     assert debate_file.read_text(encoding="utf-8") == original
     saved = json.loads(results_file.read_text(encoding="utf-8"))
     assert len(saved["base"]["AAPL"]) == bias.JUDGE_RUNS
+
+
+def test_unknown_flags_are_refused_instead_of_being_run_as_tickers(monkeypatch, tmp_path):
+    """`--help` used to be read as a ticker, fail, and write an error into the committed results."""
+    import pytest
+    import bias
+    monkeypatch.chdir(tmp_path)
+    for flag in ("--help", "-h", "--tickers", "--chrno"):
+        with pytest.raises(SystemExit) as e:
+            bias.main([flag])
+        assert "usage" in str(e.value.code)
+    assert not (tmp_path / "results").exists()      # nothing was written

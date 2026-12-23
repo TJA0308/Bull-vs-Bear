@@ -24,7 +24,8 @@ import citations
 import debate as debate_mod
 from citations import MIN_WORDS, normalize, verify_quote
 from fetch import (ITEM_1A_END, ITEM_1A_START, ITEM_7_END, ITEM_7_START,
-                   extract_section, html_to_text)
+                   extract_section, get_10k_by_accession, get_cik, get_filing_html,
+                   html_to_text)
 
 REPO_URL = "https://github.com/TJA0308/Bull-vs-Bear"
 OUT_PATH = os.path.join("site", "data.js")
@@ -49,6 +50,18 @@ def collapse(text):
 _filing_cache = {}
 
 
+def download_saved_filing(ticker, accession):
+    """Fetch the exact 10-K a saved debate used into the cache.
+
+    A newer 10-K may have been filed since, so ask for the saved accession,
+    not the latest. Needs SEC_USER_AGENT, like fetch.py.
+    """
+    cik = get_cik(ticker)
+    filing = get_10k_by_accession(cik, accession)
+    print(f"{ticker}: downloading the saved 10-K {accession} (not in data/raw)")
+    get_filing_html(ticker, cik, filing)
+
+
 def filing_text(ticker, accession):
     """The exact text the agents saw, rebuilt from the cached 10-K HTML.
 
@@ -60,7 +73,7 @@ def filing_text(ticker, accession):
         return _filing_cache[key]
     path = os.path.join("data", "raw", f"{ticker}_{accession}.html")
     if not os.path.exists(path):
-        raise FileNotFoundError(f"No cached filing {path}; run fetch.py {ticker} (and keep the same 10-K)")
+        download_saved_filing(ticker, accession)
     with open(path, encoding="utf-8") as f:
         text = html_to_text(f.read())
     combined = (
