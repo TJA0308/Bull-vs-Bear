@@ -170,7 +170,7 @@ New here? Read in this order: [`citations.py`](citations.py) (the quote checker,
 ├── phase_d.py          five repeat draws per setup
 ├── claim_support.py    model check "does the quote back the claim" vs hand labels
 ├── build_site.py       saved debates + results  ->  site/data.js
-├── site/               static page: debate replay, bias lab, quote-checker experiment
+├── site/               static page: debate replay, bias lab, quote-checker experiment (og.png = link-preview card)
 ├── debates/            one JSON per ticker, plus variants/ for each experiment
 ├── results/            saved bias, judge, repeat-draw and claim-support results
 ├── docs/               FINDINGS.md, the demo GIF and the SVGs used here
