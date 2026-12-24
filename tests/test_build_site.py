@@ -60,3 +60,85 @@ def test_a_missing_cached_filing_is_downloaded_by_its_saved_accession_not_the_la
     monkeypatch.setattr(build_site, "get_filing_html", lambda t, cik, filing: asked.setdefault("html_for", filing["accession"]))
     build_site.download_saved_filing("ZZZ", "0001-26-000001")
     assert asked["html_for"] == "0001-26-000001"
+
+
+# --- the dollar-figure check on the page (xbrl.py results) -------------------
+
+def _debate_and_report(accession="0001-26-000001"):
+    debate = {"ticker": "TEST", "filing": {"accession": accession, "date": "2026-01-01"}, "model": "m", "bull_first": True,
+              "citations": {}, "judge": {}, "usage": {},
+              "rounds": [{"round": 1,
+                          "bull": {"argument": "Sales were $478.8 billion.",
+                                   "claims": [{"claim": "Capex of $7.5 billion.", "quote": "q", "verified": True, "score": 100.0}]},
+                          "bear": {"argument": "No figures here.", "claims": []}}]}
+    results = [
+        {"side": "bull", "round": 1, "where": "argument", "index": 0, "figure": "$478.8 billion", "digits": 4,
+         "status": "tagged_current", "comparison": False, "concepts": ["Revenues"], "start": 11, "end": 25},
+        {"side": "bull", "round": 1, "where": "claim", "index": 0, "figure": "$7.5 billion", "digits": 2,
+         "status": "not_found", "comparison": False, "concepts": [], "start": 9, "end": 21, "context": "Capex of $7.5 billion."},
+    ]
+    report = {"per_company": {"TEST": {"accession": accession, "results": results}}}
+    return debate, report
+
+
+def test_figure_marks_say_where_each_figure_sits_and_what_was_found(monkeypatch):
+    monkeypatch.setattr(build_site, "locate", lambda *a: None)
+    debate, report = _debate_and_report()
+    slim = build_site.slim_debate(debate, report)
+    bull = slim["rounds"][0]["bull"]
+    assert bull["figs"] == [{"s": 11, "e": 25, "k": "tagged_current", "p": False, "c": ["Revenues"]}]
+    assert bull["argument"][11:25] == "$478.8 billion"
+    assert bull["claims"][0]["figs"][0]["k"] == "not_found"
+    assert "figs" not in slim["rounds"][0]["bear"]  # nothing to underline
+
+
+def test_a_report_for_another_filing_marks_nothing(monkeypatch):
+    monkeypatch.setattr(build_site, "locate", lambda *a: None)
+    debate, report = _debate_and_report()
+    debate["filing"]["accession"] = "0002-26-000002"  # the debate was regenerated from a newer 10-K
+    assert build_site.figure_marks(report, debate) == {}
+
+
+def test_a_report_whose_positions_no_longer_fit_the_text_marks_nothing(monkeypatch):
+    monkeypatch.setattr(build_site, "locate", lambda *a: None)
+    debate, report = _debate_and_report()
+    debate["rounds"][0]["bull"]["argument"] = "Net sales were $478.8 billion."  # text edited after the check
+    assert build_site.figure_marks(report, debate) == {}
+    assert "figs" not in build_site.slim_debate(debate, report)["rounds"][0]["bull"]
+
+
+def test_an_older_report_without_claim_positions_is_ignored_not_a_crash(monkeypatch):
+    debate, report = _debate_and_report()
+    for r in report["per_company"]["TEST"]["results"]:
+        del r["index"]
+    assert build_site.figure_marks(report, debate) == {}
+
+
+def test_no_report_means_no_marks_and_no_card():
+    debate, _ = _debate_and_report()
+    assert build_site.figure_marks(None, debate) == {}
+    assert build_site.xbrl_summary(None) is None
+
+
+def test_xbrl_summary_matches_the_saved_report():
+    report = build_site.load_xbrl_report()
+    if report is None:
+        return  # never run: the page just hides the card
+    s = build_site.xbrl_summary(report)
+    assert s["figures"] == sum(s["counts"].values()) == report["overall"]["figures"]
+    assert [row["digits"] for row in s["byDigits"]] == ["1-2", "3", "4+"]
+    assert sum(row["figures"] for row in s["byDigits"]) == s["figures"]
+    assert 0 <= s["afterFrom"] <= s["counts"]["tagged_prior"]
+    assert 0 <= s["freeCashFlow"] <= s["counts"]["not_found"]
+    assert all(0 <= row[k] <= 1 for row in s["byDigits"] for k in ("found", "wrongCompany", "offByOne"))
+
+
+def test_the_committed_site_data_carries_the_check():
+    """site/data.js is generated locally and committed; fail if it is behind the saved report."""
+    import json
+    report = build_site.load_xbrl_report()
+    if report is None:
+        return
+    text = open(build_site.OUT_PATH, encoding="utf-8").read()
+    data = json.loads(text[text.index("window.SITE_DATA = ") + len("window.SITE_DATA = "):].rstrip().rstrip(";"))
+    assert data["xbrl"] == build_site.xbrl_summary(report)

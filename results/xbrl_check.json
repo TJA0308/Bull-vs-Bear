@@ -1,0 +1,6647 @@
+{
+  "overall": {
+    "figures": 423,
+    "tagged_current": 309,
+    "in_prose": 73,
+    "tagged_prior": 14,
+    "tagged_other": 0,
+    "not_found": 27
+  },
+  "by_digits": {
+    "1-2": {
+      "figures": 129,
+      "tagged_current": 100,
+      "in_prose": 25,
+      "tagged_prior": 4,
+      "tagged_other": 0,
+      "not_found": 0
+    },
+    "3": {
+      "figures": 168,
+      "tagged_current": 120,
+      "in_prose": 28,
+      "tagged_prior": 6,
+      "tagged_other": 0,
+      "not_found": 14
+    },
+    "4+": {
+      "figures": 126,
+      "tagged_current": 89,
+      "in_prose": 20,
+      "tagged_prior": 4,
+      "tagged_other": 0,
+      "not_found": 13
+    }
+  },
+  "controls": {
+    "1-2": {
+      "wrong_company": [
+        1385,
+        1935
+      ],
+      "off_by_one": [
+        190,
+        258
+      ]
+    },
+    "3": {
+      "wrong_company": [
+        414,
+        2520
+      ],
+      "off_by_one": [
+        90,
+        336
+      ]
+    },
+    "4+": {
+      "wrong_company": [
+        83,
+        1890
+      ],
+      "off_by_one": [
+        3,
+        252
+      ]
+    }
+  },
+  "per_company": {
+    "AAPL": {
+      "accession": "0000320193-26-000026",
+      "fiscal_year_end": "2026-09-26",
+      "facts": 791,
+      "figures": 13,
+      "tagged_current": 10,
+      "in_prose": 2,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 1,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$478.8 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 84,
+          "end": 98
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$123.3 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 239,
+          "end": 253
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$85.8 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 402,
+          "end": 415
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "Dividends",
+            "PaymentsOfDividends"
+          ],
+          "start": 436,
+          "end": 449
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$136.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsAndMarketableSecurities"
+          ],
+          "start": 478,
+          "end": 492
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$85.8 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 1069,
+          "end": 1082
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$93.9 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 250,
+          "end": 263,
+          "context": "fy. But the bull thesis does not rest on that line. Services produced $93.9 billion of gross margin at a 76.2% margin, abou"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$136.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsAndMarketableSecurities"
+          ],
+          "start": 721,
+          "end": 735
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$78.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 829,
+          "end": 842
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$89.7 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 853,
+          "end": 866
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$82.7 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 910,
+          "end": 923
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$85.8 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 970,
+          "end": 983
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "Dividends",
+            "PaymentsOfDividends"
+          ],
+          "start": 993,
+          "end": 1006
+        }
+      ]
+    },
+    "ADBE": {
+      "accession": "0000796343-26-000003",
+      "fiscal_year_end": "2025-11-28",
+      "facts": 876,
+      "figures": 27,
+      "tagged_current": 22,
+      "in_prose": 1,
+      "tagged_prior": 4,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$25.20 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 130,
+          "end": 144
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$22.52 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 221,
+          "end": 235
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.13 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss"
+          ],
+          "start": 299,
+          "end": 312
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.03 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 350,
+          "end": 364
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.28 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsForRepurchaseOfCommonStock"
+          ],
+          "start": 460,
+          "end": 474
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CurrentFederalTaxExpenseBenefit",
+            "RepaymentsOfLongTermDebt"
+          ],
+          "start": 556,
+          "end": 568
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "claim",
+          "index": 1,
+          "figure": "$10.03 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 69,
+          "end": 83
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.61 billion",
+          "digits": 3,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "CashAndCashEquivalentsAtCarryingValue",
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+          ],
+          "start": 83,
+          "end": 96,
+          "context": "adline numbers mask a thinner cushion. Cash and equivalents fell from $7.61 billion to $5.43 billion, and working capital s"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.43 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashAndCashEquivalentsAtCarryingValue",
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+          ],
+          "start": 100,
+          "end": 113
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$711 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "DebtSecuritiesAvailableForSaleAmortizedCostExcludingAccruedInterestAfterAllowanceForCreditLoss"
+          ],
+          "start": 146,
+          "end": 158
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.28 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsForRepurchaseOfCommonStock"
+          ],
+          "start": 214,
+          "end": 228
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.03 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 261,
+          "end": 275
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.15 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 330,
+          "end": 343
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$263 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "InterestExpenseNonoperating"
+          ],
+          "start": 390,
+          "end": 402
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.1 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "Revenues"
+          ],
+          "start": 442,
+          "end": 455
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockholdersEquity"
+          ],
+          "start": 459,
+          "end": 472
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue",
+            "AllocatedShareBasedCompensationExpense",
+            "OtherCommitment"
+          ],
+          "start": 484,
+          "end": 496
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.43 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashAndCashEquivalentsAtCarryingValue",
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+          ],
+          "start": 81,
+          "end": 94
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.16 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesSingleMaturityDate",
+            "DebtSecuritiesAvailableForSaleAmortizedCostExcludingAccruedInterestAfterAllowanceForCreditLoss",
+            "DebtSecuritiesAvailableForSaleExcludingAccruedInterest"
+          ],
+          "start": 131,
+          "end": 144
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$273 million",
+          "digits": 3,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "DebtSecuritiesAvailableForSaleExcludingAccruedInterest",
+            "ShortTermInvestments"
+          ],
+          "start": 150,
+          "end": 162,
+          "context": " $5.43 billion, but short-term investments rose to $1.16 billion from $273 million, and the $1.5 billion revolver is fully"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CurrentFederalTaxExpenseBenefit",
+            "RepaymentsOfLongTermDebt"
+          ],
+          "start": 172,
+          "end": 184
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.89 billion",
+          "digits": 3,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "CashCashEquivalentsAndShortTermInvestments",
+            "DebtSecuritiesAvailableForSaleAmortizedCostExcludingAccruedInterestAfterAllowanceForCreditLoss"
+          ],
+          "start": 201,
+          "end": 214,
+          "context": "ne suggests. Cash and short-term investments combined fell from about $7.89 billion to about $6.60 billion, a decline of ro"
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.60 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsAndShortTermInvestments",
+            "DebtSecuritiesAvailableForSaleAmortizedCostExcludingAccruedInterestAfterAllowanceForCreditLoss"
+          ],
+          "start": 224,
+          "end": 237
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.29 billion",
+          "digits": 3,
+          "status": "tagged_prior",
+          "comparison": false,
+          "concepts": [
+            "CurrentFederalTaxExpenseBenefit"
+          ],
+          "start": 260,
+          "end": 273,
+          "context": "from about $7.89 billion to about $6.60 billion, a decline of roughly $1.29 billion (my arithmetic from the balance sheet f"
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue",
+            "AllocatedShareBasedCompensationExpense",
+            "OtherCommitment"
+          ],
+          "start": 334,
+          "end": 346
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$711 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "DebtSecuritiesAvailableForSaleAmortizedCostExcludingAccruedInterestAfterAllowanceForCreditLoss"
+          ],
+          "start": 690,
+          "end": 702
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$37 million",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PropertyPlantAndEquipmentGross"
+          ],
+          "start": 707,
+          "end": 718
+        }
+      ]
+    },
+    "AMD": {
+      "accession": "0000002488-26-000018",
+      "fiscal_year_end": "2025-12-27",
+      "facts": 900,
+      "figures": 34,
+      "tagged_current": 33,
+      "in_prose": 1,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$34.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 67,
+          "end": 80
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.7 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "GoodwillGross",
+            "OperatingIncomeLoss"
+          ],
+          "start": 130,
+          "end": 142
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseYearThree"
+          ],
+          "start": 148,
+          "end": 160
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$16.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 194,
+          "end": 207
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 309,
+          "end": 322
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$440 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetInventoryAndRelatedCharges"
+          ],
+          "start": 369,
+          "end": 381
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 482,
+          "end": 495
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.1 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 505,
+          "end": 517
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.7 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 547,
+          "end": 559
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AllocatedShareBasedCompensationExpense",
+            "AllocatedShareBasedCompensationExpenseNetOfTax",
+            "CashProvidedByUsedInInvestingActivitiesDiscontinuedOperations"
+          ],
+          "start": 621,
+          "end": 633
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.4 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleDebtSecuritiesAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1"
+          ],
+          "start": 663,
+          "end": 675
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.7 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GoodwillGross",
+            "OperatingIncomeLoss"
+          ],
+          "start": 67,
+          "end": 79
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$34.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 83,
+          "end": 96
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedStockOptions",
+            "MachineryAndEquipmentGross",
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 359,
+          "end": 371
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.6 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "FiniteLivedIntangibleAssetsAccumulatedAmortization",
+            "OperatingIncomeLoss"
+          ],
+          "start": 375,
+          "end": 387
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths"
+          ],
+          "start": 720,
+          "end": 732
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AmortizationOfAcquisitionRelatedIntangibles_Opex",
+            "CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations",
+            "CustomerProgramLiabilities"
+          ],
+          "start": 759,
+          "end": 771
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 845,
+          "end": 857
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.8 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "AcquisitionsNetOfCashAcquiredAllOthers",
+            "ProceedsFromMaturitiesPrepaymentsAndCallsOfShorttermInvestments",
+            "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue"
+          ],
+          "start": 863,
+          "end": 875
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "CashAndCashEquivalentsFairValueDisclosure",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseYearThree"
+          ],
+          "start": 137,
+          "end": 149
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.7 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GoodwillGross",
+            "OperatingIncomeLoss"
+          ],
+          "start": 153,
+          "end": 165
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "AccountsPayableCurrent",
+            "OperatingIncomeLoss"
+          ],
+          "start": 245,
+          "end": 257
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$440 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetInventoryAndRelatedCharges"
+          ],
+          "start": 408,
+          "end": 420
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsFairValue",
+            "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+          ],
+          "start": 613,
+          "end": 625
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AmortizationOfAcquisitionRelatedIntangibles_Opex",
+            "CashProvidedByUsedInOperatingActivitiesDiscontinuedOperations",
+            "CustomerProgramLiabilities"
+          ],
+          "start": 641,
+          "end": 653
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths"
+          ],
+          "start": 719,
+          "end": 731
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 888,
+          "end": 900
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 941,
+          "end": 954
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LineOfCreditFacilityMaximumBorrowingCapacity"
+          ],
+          "start": 958,
+          "end": 970
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.4 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleDebtSecuritiesAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1"
+          ],
+          "start": 993,
+          "end": 1005
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtMaturitiesNextRollingTwelveMonthsFairValue",
+            "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+          ],
+          "start": 96,
+          "end": 108
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$440 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetInventoryAndRelatedCharges"
+          ],
+          "start": 469,
+          "end": 481
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtMaturitiesRollingYearTwoThroughFiveFairValue",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths"
+          ],
+          "start": 698,
+          "end": 710
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 876,
+          "end": 888
+        }
+      ]
+    },
+    "AMZN": {
+      "accession": "0001018724-26-000004",
+      "fiscal_year_end": "2025-12-31",
+      "facts": 1055,
+      "figures": 37,
+      "tagged_current": 25,
+      "in_prose": 7,
+      "tagged_prior": 1,
+      "tagged_other": 0,
+      "not_found": 4,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$716.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 85,
+          "end": 99
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$128.7 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 133,
+          "end": 147
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$68.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 209,
+          "end": 222
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$80.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 226,
+          "end": 239
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$139.5 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 273,
+          "end": 287
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115.9 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 297,
+          "end": 311
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.2 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GeneralAndAdministrativeExpense",
+            "IncreaseDecreaseInAccountsPayable",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAndInterestInYearTwo"
+          ],
+          "start": 472,
+          "end": 485
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$38.2 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 491,
+          "end": 504,
+          "context": "n capital spending is real: free cash flow fell to $11.2 billion from $38.2 billion as cash capex rose to $128.3 billion, m"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$128.3 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 527,
+          "end": 541
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$38.2 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 142,
+          "end": 155,
+          "context": " bought with cash and exposed to heavy risk. Free cash flow fell from $38.2 billion to $11.2 billion in 2025 as cash capita"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.2 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GeneralAndAdministrativeExpense",
+            "IncreaseDecreaseInAccountsPayable",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAndInterestInYearTwo"
+          ],
+          "start": 159,
+          "end": 172
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$128.3 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 218,
+          "end": 232
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$142.5 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInInvestingActivities"
+          ],
+          "start": 319,
+          "end": 333
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$25.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiability"
+          ],
+          "start": 370,
+          "end": 383
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$65.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount",
+            "LongTermDebtNoncurrent"
+          ],
+          "start": 435,
+          "end": 448
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$52.6 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 454,
+          "end": 467
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "IncomeTaxReconciliationStateAndLocalIncomeTaxes"
+          ],
+          "start": 564,
+          "end": 576
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.7 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AllocatedShareBasedCompensationExpense",
+            "LongTermDebt",
+            "LongTermDebtCurrent"
+          ],
+          "start": 603,
+          "end": 615
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.2 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GeneralAndAdministrativeExpense",
+            "IncreaseDecreaseInAccountsPayable",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAndInterestInYearTwo"
+          ],
+          "start": 51,
+          "end": 64
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$38.2 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 70,
+          "end": 83,
+          "context": "The bear case is right that free cash flow fell to $11.2 billion from $38.2 billion, but the filing ties that drop to a del"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$139.5 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 202,
+          "end": 216
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115.9 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 222,
+          "end": 236
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$45.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive",
+            "OperatingIncomeLoss"
+          ],
+          "start": 425,
+          "end": 438
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$39.8 billion",
+          "digits": 3,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 444,
+          "end": 457,
+          "context": ", with AWS sales up 20% and operating income up to $45.6 billion from $39.8 billion. Debt rose, but the company reports no "
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$123.0 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsAndMarketableSecuritiesExcludingRestrictedCashAndInvestments"
+          ],
+          "start": 666,
+          "end": 680
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "IncomeTaxReconciliationStateAndLocalIncomeTaxes"
+          ],
+          "start": 715,
+          "end": 727
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.7 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AllocatedShareBasedCompensationExpense",
+            "LongTermDebt",
+            "LongTermDebtCurrent"
+          ],
+          "start": 743,
+          "end": 755
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$139.5 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 55,
+          "end": 69
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$38.2 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 293,
+          "end": 306,
+          "context": "ter than the cash the business returns. Free cash flow fell 71%, from $38.2 billion to $11.2 billion, and the filing says t"
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.2 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GeneralAndAdministrativeExpense",
+            "IncreaseDecreaseInAccountsPayable",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAndInterestInYearTwo"
+          ],
+          "start": 310,
+          "end": 323
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$25.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiability"
+          ],
+          "start": 620,
+          "end": 633
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$65.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount",
+            "LongTermDebtNoncurrent"
+          ],
+          "start": 662,
+          "end": 675
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$52.6 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 681,
+          "end": 694
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$123.0 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsAndMarketableSecuritiesExcludingRestrictedCashAndInvestments"
+          ],
+          "start": 704,
+          "end": 718
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$29.7 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 739,
+          "end": 752
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "FiniteLivedIntangibleAssetsGross"
+          ],
+          "start": 785,
+          "end": 797
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1 billion",
+          "digits": 1,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AllocatedShareBasedCompensationExpense",
+            "AllowanceForDoubtfulAccountsReceivableWriteOffs",
+            "AmortizationOfIntangibleAssets"
+          ],
+          "start": 990,
+          "end": 1000
+        }
+      ]
+    },
+    "COST": {
+      "accession": "0000909832-26-000093",
+      "fiscal_year_end": "2026-08-30",
+      "facts": 606,
+      "figures": 21,
+      "tagged_current": 10,
+      "in_prose": 0,
+      "tagged_prior": 1,
+      "tagged_other": 0,
+      "not_found": 10,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$297,247 million",
+          "digits": 6,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 101,
+          "end": 117
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9,226 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss"
+          ],
+          "start": 278,
+          "end": 292
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15,817 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 329,
+          "end": 344
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$13,335 million",
+          "digits": 5,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 350,
+          "end": 365,
+          "context": ",226 million, and operating cash flow climbed to $15,817 million from $13,335 million. Membership fee revenue grew 11% to $5,"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5,907 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 402,
+          "end": 416
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1,115 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchaseProgramRemainingAuthorizedRepurchaseAmount1"
+          ],
+          "start": 568,
+          "end": 582
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6,435 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment",
+            "SegmentExpenditureAdditionToLongLivedAssets"
+          ],
+          "start": 676,
+          "end": 690
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7,500 million",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 747,
+          "end": 761,
+          "context": "6,435 million were covered by operating cash flow, and it plans about $7,500 million in fiscal 2027 with up to 33 new wareho"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$184 million",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 958,
+          "end": 970,
+          "context": "yber exposure, but the filing shows management addressing them with a $184 million IEEPA refund and a balance sheet holdin"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$21,301 million",
+          "digits": 5,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 1012,
+          "end": 1027,
+          "context": "ing them with a $184 million IEEPA refund and a balance sheet holding $21,301 million in cash and short-term investments."
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3,501 million",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 415,
+          "end": 429,
+          "context": "and the reported 10% sales growth was lifted by gasoline, which added $3,501 million, or 130 basis points. Excluding gasolin"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$184 million",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 548,
+          "end": 560,
+          "context": "on, gross margin rose only 10 basis points, and the filing notes that $184 million of IEEPA tariff refunds were a one-time"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6,435 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment",
+            "SegmentExpenditureAdditionToLongLivedAssets"
+          ],
+          "start": 858,
+          "end": 872
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7,500 million",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 891,
+          "end": 905,
+          "context": "also spending heavily, with capex of $6,435 million in 2026 and about $7,500 million planned for 2027, while the stock price"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$17,136 million",
+          "digits": 5,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 261,
+          "end": 276,
+          "context": "rrency, U.S. comparable sales grew 7%, with core merchandise sales up $17,136 million. Gross margin in core merchandise categ"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15,817 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 453,
+          "end": 468
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6,435 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment",
+            "SegmentExpenditureAdditionToLongLivedAssets"
+          ],
+          "start": 487,
+          "end": 501
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7,500 million",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 552,
+          "end": 566,
+          "context": "x of $6,435 million, so the expansion is self-funded, and the planned $7,500 million for fiscal 2027 is a disclosed, finance"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$184 million",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 689,
+          "end": 701,
+          "context": "rather than a debt-fueled bet. The IEEPA refunds are real but modest, $184 million against $297,247 million of sales, and "
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$297,247 million",
+          "digits": 6,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 710,
+          "end": 726
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7,500 million",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 934,
+          "end": 948,
+          "context": "her interest income. Against this, the company is committing to about $7,500 million of fiscal 2027 capex, the stock price a"
+        }
+      ]
+    },
+    "CRM": {
+      "accession": "0001108524-26-000060",
+      "fiscal_year_end": "2026-01-31",
+      "facts": 899,
+      "figures": 45,
+      "tagged_current": 34,
+      "in_prose": 8,
+      "tagged_prior": 3,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$41.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 127,
+          "end": 140
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "AccountsPayableAndOtherAccruedLiabilitiesCurrent",
+            "OperatingIncomeLoss"
+          ],
+          "start": 173,
+          "end": 185
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.2 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 191,
+          "end": 203
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 287,
+          "end": 300
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$72.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 351,
+          "end": 364
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$12.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedDuringPeriodValue",
+            "TreasuryStockValueAcquiredCostMethod"
+          ],
+          "start": 628,
+          "end": 641
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.6 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DividendsCommonStockCash",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseAndRetirementsNet",
+            "PaymentsOfDividends"
+          ],
+          "start": 658,
+          "end": 670
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive",
+            "ProceedsFromIssuanceOfMediumTermNotes"
+          ],
+          "start": 765,
+          "end": 777
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.5 billion",
+          "digits": 2,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            "CostOfGoodsAndServicesSold"
+          ],
+          "start": 130,
+          "end": 142,
+          "context": "s to a weaker balance sheet and rising execution risk. Debt rose from $8.5 billion to $14.5 billion in principal after the"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 146,
+          "end": 159
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive",
+            "ProceedsFromIssuanceOfMediumTermNotes"
+          ],
+          "start": 188,
+          "end": 200
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.0 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 417,
+          "end": 430
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.6 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 434,
+          "end": 446
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$12.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedDuringPeriodValue",
+            "TreasuryStockValueAcquiredCostMethod"
+          ],
+          "start": 471,
+          "end": 484
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.6 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DividendsCommonStockCash",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseAndRetirementsNet",
+            "PaymentsOfDividends"
+          ],
+          "start": 502,
+          "end": 514
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 547,
+          "end": 560
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "BusinessAcquisitionProFormaIncomeLossBeforeIncomeTaxes",
+            "CostOfGoodsAndServicesSold",
+            "PaymentsToAcquireBusinessesNetOfCashAcquired"
+          ],
+          "start": 589,
+          "end": 601
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$586 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RestructuringCharges"
+          ],
+          "start": 891,
+          "end": 903
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AmortizationOfPurchasedIntangiblesFromBusinessCombinations",
+            "DebtInstrumentCarryingAmount",
+            "DeferredIncomeTaxExpenseBenefit"
+          ],
+          "start": 963,
+          "end": 975
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$121 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "DeferredStateAndLocalIncomeTaxExpenseBenefit"
+          ],
+          "start": 1012,
+          "end": 1024
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 80,
+          "end": 93
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive",
+            "ProceedsFromIssuanceOfMediumTermNotes"
+          ],
+          "start": 119,
+          "end": 131
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.6 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 159,
+          "end": 171
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$399 million",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 209,
+          "end": 221
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.6 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 329,
+          "end": 341
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CapitalizedContractCostNetNoncurrent",
+            "GeneralAndAdministrativeExpense"
+          ],
+          "start": 357,
+          "end": 369
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AmortizationOfPurchasedIntangiblesFromBusinessCombinations",
+            "DebtInstrumentCarryingAmount",
+            "DeferredIncomeTaxExpenseBenefit"
+          ],
+          "start": 456,
+          "end": 468
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 559,
+          "end": 572
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$586 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RestructuringCharges"
+          ],
+          "start": 782,
+          "end": 794
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AmortizationOfPurchasedIntangiblesFromBusinessCombinations",
+            "DebtInstrumentCarryingAmount",
+            "DeferredIncomeTaxExpenseBenefit"
+          ],
+          "start": 886,
+          "end": 898
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AccountsPayableAndOtherAccruedLiabilitiesCurrent",
+            "OperatingIncomeLoss"
+          ],
+          "start": 990,
+          "end": 1002
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$72.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 1102,
+          "end": 1115
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 235,
+          "end": 248
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "BusinessAcquisitionProFormaIncomeLossBeforeIncomeTaxes",
+            "CostOfGoodsAndServicesSold",
+            "PaymentsToAcquireBusinessesNetOfCashAcquired"
+          ],
+          "start": 263,
+          "end": 275
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$594 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment"
+          ],
+          "start": 301,
+          "end": 313
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.8 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleSecuritiesDebtMaturitiesAfterOneThroughFiveYearsFairValue",
+            "FiniteLivedIntangibleAssetsAdditionsAndRetirementsNet",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseNextTwelveMonths"
+          ],
+          "start": 342,
+          "end": 354
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CapitalizedContractCostNetNoncurrent",
+            "GeneralAndAdministrativeExpense"
+          ],
+          "start": 406,
+          "end": 418
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+            "LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive",
+            "ProceedsFromIssuanceOfMediumTermNotes"
+          ],
+          "start": 454,
+          "end": 466
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 516,
+          "end": 529
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.5 billion",
+          "digits": 2,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            "CostOfGoodsAndServicesSold"
+          ],
+          "start": 539,
+          "end": 551,
+          "context": " Informatica borrowings. Principal debt is now $14.5 billion, up from $8.5 billion, and the filing warns that covenant fai"
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$399 million",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 654,
+          "end": 666
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.6 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 696,
+          "end": 708
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AmortizationOfPurchasedIntangiblesFromBusinessCombinations",
+            "DebtInstrumentCarryingAmount",
+            "DeferredIncomeTaxExpenseBenefit"
+          ],
+          "start": 720,
+          "end": 732
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+          ],
+          "start": 777,
+          "end": 789
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.5 billion",
+          "digits": 2,
+          "status": "tagged_prior",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+            "CostOfGoodsAndServicesSold"
+          ],
+          "start": 834,
+          "end": 846,
+          "context": "ax income to $9.5 billion; excluding it, pretax income would be about $8.5 billion. Professional services revenue fell 4%,"
+        }
+      ]
+    },
+    "GOOGL": {
+      "accession": "0001652044-26-000018",
+      "fiscal_year_end": "2025-12-31",
+      "facts": 1187,
+      "figures": 0,
+      "tagged_current": 0,
+      "in_prose": 0,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": []
+    },
+    "KO": {
+      "accession": "0001628280-26-010047",
+      "fiscal_year_end": "2025-12-31",
+      "facts": 1879,
+      "figures": 21,
+      "tagged_current": 15,
+      "in_prose": 6,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$13,762 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 98,
+          "end": 113
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7,408 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 411,
+          "end": 425
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.8 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ComprehensiveIncomeNetOfTax",
+            "ComprehensiveIncomeNetOfTaxIncludingPortionAttributableToNoncontrollingInterest"
+          ],
+          "start": 495,
+          "end": 508
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DefinedBenefitPlanAccumulatedBenefitObligation",
+            "DefinedBenefitPlanBenefitObligation",
+            "LineOfCreditFacilityRemainingBorrowingCapacity"
+          ],
+          "start": 548,
+          "end": 560
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CostOfGoodsAndServicesSold",
+            "DisposalGroupIncludingDiscontinuedOperationGoodwill1"
+          ],
+          "start": 739,
+          "end": 751
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$960 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ImpairmentOfIntangibleAssetsExcludingGoodwill",
+            "OtherSellingGeneralAndAdministrativeExpense"
+          ],
+          "start": 772,
+          "end": 784
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2,440 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "IndefiniteLivedTrademarks"
+          ],
+          "start": 930,
+          "end": 944
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3,109 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 119,
+          "end": 133
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$47,941 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueForReportableSegments",
+            "Revenues"
+          ],
+          "start": 232,
+          "end": 247
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 639,
+          "end": 651
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+            "CashCashEquivalentsAndShortTermInvestments",
+            "DerivativeNotionalAmount"
+          ],
+          "start": 732,
+          "end": 743
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$960 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ImpairmentOfIntangibleAssetsExcludingGoodwill",
+            "OtherSellingGeneralAndAdministrativeExpense"
+          ],
+          "start": 940,
+          "end": 952
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2,440 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "IndefiniteLivedTrademarks"
+          ],
+          "start": 959,
+          "end": 973
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "claim",
+          "index": 2,
+          "figure": "$14 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+            "CashCashEquivalentsAndShortTermInvestments",
+            "DerivativeNotionalAmount"
+          ],
+          "start": 64,
+          "end": 75
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3,109 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 91,
+          "end": 105
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 603,
+          "end": 615
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+            "CashCashEquivalentsAndShortTermInvestments",
+            "DerivativeNotionalAmount"
+          ],
+          "start": 801,
+          "end": 812
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7,408 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 989,
+          "end": 1003
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+            "CashCashEquivalentsAndShortTermInvestments",
+            "DerivativeNotionalAmount"
+          ],
+          "start": 89,
+          "end": 100
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 512,
+          "end": 524
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "claim",
+          "index": 0,
+          "figure": "$6.0 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 4,
+          "end": 16
+        }
+      ]
+    },
+    "META": {
+      "accession": "0001628280-26-003942",
+      "fiscal_year_end": "2025-12-31",
+      "facts": 813,
+      "figures": 41,
+      "tagged_current": 21,
+      "in_prose": 13,
+      "tagged_prior": 2,
+      "tagged_other": 0,
+      "not_found": 5,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$200.97 billion",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 84,
+          "end": 99
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$83.28 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 140,
+          "end": 154
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115.80 billion",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 450,
+          "end": 465
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$43.59 billion",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 493,
+          "end": 507,
+          "context": "The company also generated $115.80 billion in operating cash flow and $43.59 billion in free cash flow despite heavy investm"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$26.26 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 590,
+          "end": 604
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.32 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsOfDividends"
+          ],
+          "start": 630,
+          "end": 643
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$19.19 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 842,
+          "end": 856
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "claim",
+          "index": 0,
+          "figure": "$200.97 billion",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 20,
+          "end": 35
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$19.19 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 94,
+          "end": 108
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$72.22 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 217,
+          "end": 231
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 275,
+          "end": 287
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$135 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 291,
+          "end": 303
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$52.10 billion",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 330,
+          "end": 344,
+          "context": " 2026 capex of $115 billion to $135 billion. Free cash flow fell from $52.10 billion in 2024 to $43.59 billion in 2025, and "
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$43.59 billion",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 356,
+          "end": 370,
+          "context": "n to $135 billion. Free cash flow fell from $52.10 billion in 2024 to $43.59 billion in 2025, and net income declined from $"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$62.36 billion",
+          "digits": 4,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "NetIncomeLoss",
+            "NetIncomeLossAttributableToParentDiluted"
+          ],
+          "start": 409,
+          "end": 423,
+          "context": "llion in 2024 to $43.59 billion in 2025, and net income declined from $62.36 billion to $60.46 billion, with a 30% effective"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$60.46 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss",
+            "NetIncomeLossAttributableToParentDiluted"
+          ],
+          "start": 427,
+          "end": 441
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.93 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 489,
+          "end": 503
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$26.26 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 762,
+          "end": 776
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.32 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsOfDividends"
+          ],
+          "start": 794,
+          "end": 807
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$29.91 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ProceedsFromIssuanceOfLongTermDebt"
+          ],
+          "start": 830,
+          "end": 844
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$52.10 billion",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 110,
+          "end": 124,
+          "context": "res, but it misreads the filing's economics. Free cash flow fell from $52.10 billion to $43.59 billion mainly because purcha"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$43.59 billion",
+          "digits": 4,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 128,
+          "end": 142,
+          "context": "ds the filing's economics. Free cash flow fell from $52.10 billion to $43.59 billion mainly because purchases of property an"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$69.69 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment"
+          ],
+          "start": 202,
+          "end": 216
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115.80 billion",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 246,
+          "end": 261
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$91.33 billion",
+          "digits": 4,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 294,
+          "end": 308,
+          "context": "siness still produced $115.80 billion of operating cash flow, up from $91.33 billion. Net income dipped only because of a on"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.93 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 355,
+          "end": 369
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$19.19 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 503,
+          "end": 517
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$102.47 billion",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 584,
+          "end": 599
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$29.91 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ProceedsFromIssuanceOfLongTermDebt"
+          ],
+          "start": 654,
+          "end": 668
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$81.59 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 753,
+          "end": 767
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 948,
+          "end": 960
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$135 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 964,
+          "end": 976
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115.80 billion",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 56,
+          "end": 71
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$72.22 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 130,
+          "end": 144
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$115 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 203,
+          "end": 215
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$135 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 219,
+          "end": 231
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.93 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 343,
+          "end": 357
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$19.19 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 590,
+          "end": 604
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$81.59 billion",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 742,
+          "end": 756
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$59.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 790,
+          "end": 803
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$18.33 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsForEquitySecuritiesWithoutReadilyDeterminableFairValue"
+          ],
+          "start": 824,
+          "end": 838
+        }
+      ]
+    },
+    "MSFT": {
+      "accession": "0001193125-26-323660",
+      "fiscal_year_end": "2026-06-30",
+      "facts": 1204,
+      "figures": 25,
+      "tagged_current": 23,
+      "in_prose": 2,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$331,839 million",
+          "digits": 6,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 70,
+          "end": 86
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$155,237 million",
+          "digits": 6,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 120,
+          "end": 136
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$214.4 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 209,
+          "end": 223
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$678 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 384,
+          "end": 396
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$182.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 479,
+          "end": 493
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$16.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedDuringPeriodValue"
+          ],
+          "start": 548,
+          "end": 561
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$27.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DividendsCommonStockCash"
+          ],
+          "start": 585,
+          "end": 598
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$51.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DerivativeNotionalAmount"
+          ],
+          "start": 191,
+          "end": 204
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$139.5 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInInvestingActivities"
+          ],
+          "start": 241,
+          "end": 255
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$678 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 670,
+          "end": 682
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$28.9 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EquitySecuritiesFVNINoncurrent"
+          ],
+          "start": 999,
+          "end": 1012
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$51.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DerivativeNotionalAmount"
+          ],
+          "start": 147,
+          "end": 160
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$46.8 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 228,
+          "end": 241
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$182.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 245,
+          "end": 259
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$678 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 702,
+          "end": 714
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$75.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiability"
+          ],
+          "start": 795,
+          "end": 808
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$94.6 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 154,
+          "end": 167
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$76.8 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashCashEquivalentsAndShortTermInvestments"
+          ],
+          "start": 171,
+          "end": 184
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment"
+          ],
+          "start": 231,
+          "end": 244
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$36.3 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LongTermInvestments"
+          ],
+          "start": 248,
+          "end": 261
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$182.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 286,
+          "end": 300
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$139.5 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInInvestingActivities"
+          ],
+          "start": 319,
+          "end": 333
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$52.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInFinancingActivities"
+          ],
+          "start": 357,
+          "end": 370
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$678 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueRemainingPerformanceObligation"
+          ],
+          "start": 398,
+          "end": 410
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$75.7 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiability"
+          ],
+          "start": 599,
+          "end": 612
+        }
+      ]
+    },
+    "NFLX": {
+      "accession": "0001065280-26-000034",
+      "fiscal_year_end": "2025-12-31",
+      "facts": 859,
+      "figures": 29,
+      "tagged_current": 22,
+      "in_prose": 7,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$45.18 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "Revenues"
+          ],
+          "start": 81,
+          "end": 95
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$13.33 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 138,
+          "end": 152
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.98 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LiabilitiesCurrent",
+            "NetIncomeLoss"
+          ],
+          "start": 228,
+          "end": 242
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.15 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 350,
+          "end": 364
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleDebtSecuritiesAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "PaymentsForRepurchaseOfCommonStock"
+          ],
+          "start": 394,
+          "end": 406
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.8 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiabilityCurrent",
+            "FiniteLivedIntangibleAssetsAmortizationExpenseYearThree",
+            "RepaymentsOfLongTermDebt"
+          ],
+          "start": 444,
+          "end": 456
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$24 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PurchaseObligation"
+          ],
+          "start": 611,
+          "end": 622
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3 billion",
+          "digits": 1,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AccruedLiabilitiesCurrent",
+            "AvailableForSaleDebtSecuritiesAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtSecurities"
+          ],
+          "start": 797,
+          "end": 807
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$24.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PurchaseObligation"
+          ],
+          "start": 112,
+          "end": 125
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PurchaseObligationDueInNextTwelveMonths"
+          ],
+          "start": 132,
+          "end": 145
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentFaceAmount",
+            "NotesPayable",
+            "Revenues"
+          ],
+          "start": 314,
+          "end": 327
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$42.2 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 378,
+          "end": 391
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.8 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 508,
+          "end": 520
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.98 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LiabilitiesCurrent",
+            "NetIncomeLoss"
+          ],
+          "start": 875,
+          "end": 889
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.15 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 202,
+          "end": 216
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$13.33 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 259,
+          "end": 273
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$42.2 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 377,
+          "end": 390
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.8 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 620,
+          "end": 632
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleDebtSecuritiesAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "PaymentsForRepurchaseOfCommonStock"
+          ],
+          "start": 756,
+          "end": 768
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$34 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "LineOfCreditFacilityMaximumBorrowingCapacity"
+          ],
+          "start": 153,
+          "end": 164
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$42.2 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 168,
+          "end": 181
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$72.0 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 291,
+          "end": 304
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$10.15 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 345,
+          "end": 359
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$24.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PurchaseObligation"
+          ],
+          "start": 550,
+          "end": 563
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PurchaseObligationDueInNextTwelveMonths"
+          ],
+          "start": 570,
+          "end": 583
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$18.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount"
+          ],
+          "start": 614,
+          "end": 627
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AvailableForSaleDebtSecuritiesAmortizedCostBasis",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "PaymentsForRepurchaseOfCommonStock"
+          ],
+          "start": 704,
+          "end": 716
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.4 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ResearchAndDevelopmentExpense"
+          ],
+          "start": 832,
+          "end": 844
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "claim",
+          "index": 0,
+          "figure": "$42.2 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 32,
+          "end": 45
+        }
+      ]
+    },
+    "NKE": {
+      "accession": "0000320187-26-000088",
+      "fiscal_year_end": "2026-05-31",
+      "facts": 1092,
+      "figures": 20,
+      "tagged_current": 16,
+      "in_prose": 3,
+      "tagged_prior": 1,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$46.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 121,
+          "end": 134
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.4 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EarningsBeforeInterestAndTaxes"
+          ],
+          "start": 282,
+          "end": 294
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$986 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LongTermDebt"
+          ],
+          "start": 385,
+          "end": 397
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetsFairValueDisclosure"
+          ],
+          "start": 531,
+          "end": 543
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss",
+            "OperatingLeaseLiability"
+          ],
+          "start": 96,
+          "end": 108
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$986 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LongTermDebt"
+          ],
+          "start": 211,
+          "end": 223
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$18 million",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DerivativeFairValueOfDerivativeLiability",
+            "EarningsBeforeInterestAndTaxes"
+          ],
+          "start": 545,
+          "end": 556
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$385 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RestructuringCharges"
+          ],
+          "start": 675,
+          "end": 687
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 757,
+          "end": 769
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.7 billion",
+          "digits": 2,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities",
+            "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "SellingGeneralAndAdministrativeExpense"
+          ],
+          "start": 775,
+          "end": 787,
+          "context": " more charges possible. Operating cash flow fell to $2.9 billion from $3.7 billion, and the company paused buybacks. The f"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$986 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LongTermDebt"
+          ],
+          "start": 54,
+          "end": 66
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.4 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "EarningsBeforeInterestAndTaxes"
+          ],
+          "start": 422,
+          "end": 434
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetsFairValueDisclosure"
+          ],
+          "start": 656,
+          "end": 668
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "claim",
+          "index": 2,
+          "figure": "$9.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetsFairValueDisclosure"
+          ],
+          "start": 31,
+          "end": 43
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$965 million",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 140,
+          "end": 152
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2,868 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 640,
+          "end": 654
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3,698 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 660,
+          "end": 674
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1,678 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 762,
+          "end": 776
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetsFairValueDisclosure"
+          ],
+          "start": 791,
+          "end": 803
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$2.3 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GeneralAndAdministrativeExpense",
+            "InventoryFinishedGoodsNetOfReserves",
+            "NetCashProvidedByUsedInFinancingActivities"
+          ],
+          "start": 869,
+          "end": 881
+        }
+      ]
+    },
+    "NVDA": {
+      "accession": "0001045810-26-000021",
+      "fiscal_year_end": "2026-01-25",
+      "facts": 810,
+      "figures": 28,
+      "tagged_current": 18,
+      "in_prose": 10,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$215.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "Revenues"
+          ],
+          "start": 82,
+          "end": 96
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$130.4 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 169,
+          "end": 183
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$102.7 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 267,
+          "end": 281
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$62.6 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 304,
+          "end": 317
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$40.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 508,
+          "end": 521
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$60.0 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 571,
+          "end": 584
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$4.5 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 663,
+          "end": 675
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "claim",
+          "index": 0,
+          "figure": "$215.9 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "Revenues"
+          ],
+          "start": 20,
+          "end": 34
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "claim",
+          "index": 2,
+          "figure": "$40.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 55,
+          "end": 68
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.2 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 185,
+          "end": 197
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$4.5 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 206,
+          "end": 218
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$17.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquireEquitySecuritiesFvNi"
+          ],
+          "start": 664,
+          "end": 677
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "GuaranteeObligationsMaximumExposure"
+          ],
+          "start": 734,
+          "end": 746
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$40.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 935,
+          "end": 948
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$4.5 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 258,
+          "end": 270
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$60 million",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 378,
+          "end": 389
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$17.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquireEquitySecuritiesFvNi"
+          ],
+          "start": 656,
+          "end": 669
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiabilityAdditionsCustomerAdvances",
+            "OtherNonoperatingIncomeExpense"
+          ],
+          "start": 791,
+          "end": 803
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$102.7 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 829,
+          "end": 843
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$40.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 851,
+          "end": 864
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.1 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 878,
+          "end": 890
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$62.6 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 940,
+          "end": 953
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "claim",
+          "index": 0,
+          "figure": "$102.7 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 23,
+          "end": 37
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "claim",
+          "index": 0,
+          "figure": "$40.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 51,
+          "end": 64
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$60 million",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 225,
+          "end": 236
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ContractWithCustomerLiabilityAdditionsCustomerAdvances",
+            "OtherNonoperatingIncomeExpense"
+          ],
+          "start": 452,
+          "end": 464
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$40.4 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "StockRepurchasedAndRetiredDuringPeriodValue"
+          ],
+          "start": 681,
+          "end": 694
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$17.5 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquireEquitySecuritiesFvNi"
+          ],
+          "start": 711,
+          "end": 724
+        }
+      ]
+    },
+    "PEP": {
+      "accession": "0000077476-26-000007",
+      "fiscal_year_end": "2025-12-27",
+      "facts": 1759,
+      "figures": 25,
+      "tagged_current": 15,
+      "in_prose": 8,
+      "tagged_prior": 1,
+      "tagged_other": 0,
+      "not_found": 1,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$93,925 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "Revenues"
+          ],
+          "start": 125,
+          "end": 140
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8,200 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 177,
+          "end": 191
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.9 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 262,
+          "end": 274
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$11,498 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 79,
+          "end": 94
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetImpairmentCharges",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "CurrentIncomeTaxExpenseBenefit"
+          ],
+          "start": 139,
+          "end": 151
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$12,087 million",
+          "digits": 5,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 385,
+          "end": 400
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$12,507 million",
+          "digits": 5,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 406,
+          "end": 421,
+          "context": "ite price increases. Operating cash flow fell to $12,087 million from $12,507 million, and free cash flow of $8,200 million i"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8,200 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 445,
+          "end": 459
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.9 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 473,
+          "end": 485
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RepaymentsOfShortTermDebtMaturingInMoreThanThreeMonths"
+          ],
+          "start": 538,
+          "end": 550
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$202 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DefinedBenefitPlanExpectedReturnOnPlanAssets"
+          ],
+          "start": 729,
+          "end": 741
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetImpairmentCharges",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "CurrentIncomeTaxExpenseBenefit"
+          ],
+          "start": 57,
+          "end": 69
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14,912 million",
+          "digits": 5,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 372,
+          "end": 387,
+          "context": "n. Core EPS of $8.14 was flat, but core operating profit rose 1.5% to $14,912 million and core net ROIC was 19.1%. Free cash "
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8,200 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 435,
+          "end": 449
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.9 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 486,
+          "end": 498
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$9.2 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashAndCashEquivalentsAtCarryingValue",
+            "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+          ],
+          "start": 656,
+          "end": 668
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetImpairmentCharges",
+            "AvailableForSaleSecuritiesDebtSecurities",
+            "CurrentIncomeTaxExpenseBenefit"
+          ],
+          "start": 126,
+          "end": 138
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8,200 million",
+          "digits": 4,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 535,
+          "end": 549
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$4,415 million",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquireProductiveAssets"
+          ],
+          "start": 560,
+          "end": 574
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.9 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RepaymentsOfShortTermDebtMaturingInMoreThanThreeMonths"
+          ],
+          "start": 626,
+          "end": 638
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.9 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 668,
+          "end": 680
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$1.0 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentFaceAmount",
+            "DefinedBenefitPlanAssetsForPlanBenefitsNoncurrent",
+            "DefinedBenefitPlanExpectedFutureBenefitPaymentsYearFive"
+          ],
+          "start": 717,
+          "end": 729
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$202 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DefinedBenefitPlanExpectedReturnOnPlanAssets"
+          ],
+          "start": 786,
+          "end": 798
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$42.3 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LongTermDebtNoncurrent"
+          ],
+          "start": 818,
+          "end": 831
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$900 million",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "UnrecordedUnconditionalPurchaseObligationPurchases"
+          ],
+          "start": 919,
+          "end": 931
+        }
+      ]
+    },
+    "TSLA": {
+      "accession": "0001628280-26-003952",
+      "fiscal_year_end": "2025-12-31",
+      "facts": 1056,
+      "figures": 26,
+      "tagged_current": 23,
+      "in_prose": 2,
+      "tagged_prior": 1,
+      "tagged_other": 0,
+      "not_found": 0,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$44.06 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtSecuritiesAvailableForSaleAmortizedCostIncludingCashAndCashEquivalents",
+            "DebtSecuritiesAvailableForSaleIncludingCashAndCashEquivalents"
+          ],
+          "start": 148,
+          "end": 162
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.50 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 184,
+          "end": 197
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.75 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 343,
+          "end": 357
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$12.77 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "Revenues"
+          ],
+          "start": 418,
+          "end": 432
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.79 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss",
+            "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "NetIncomeLossIncludingPortionAttributableToRedeemableNonControllingInterestAndNonControllingInterestInSubsidiaries"
+          ],
+          "start": 840,
+          "end": 853
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$20 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAccumulatedDepreciationAndAmortization"
+          ],
+          "start": 958,
+          "end": 969
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "claim",
+          "index": 0,
+          "figure": "$44.06 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtSecuritiesAvailableForSaleAmortizedCostIncludingCashAndCashEquivalents",
+            "DebtSecuritiesAvailableForSaleIncludingCashAndCashEquivalents"
+          ],
+          "start": 29,
+          "end": 43
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$44.06 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtSecuritiesAvailableForSaleAmortizedCostIncludingCashAndCashEquivalents",
+            "DebtSecuritiesAvailableForSaleIncludingCashAndCashEquivalents"
+          ],
+          "start": 25,
+          "end": 39
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$20 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAccumulatedDepreciationAndAmortization"
+          ],
+          "start": 201,
+          "end": 212
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.53 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment"
+          ],
+          "start": 230,
+          "end": 243
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.75 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 408,
+          "end": 422
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.30 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 444,
+          "end": 457
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.79 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss",
+            "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "NetIncomeLossIncludingPortionAttributableToRedeemableNonControllingInterestAndNonControllingInterestInSubsidiaries"
+          ],
+          "start": 461,
+          "end": 474
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.18 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 567,
+          "end": 580
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$20 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAccumulatedDepreciationAndAmortization"
+          ],
+          "start": 54,
+          "end": 65
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.53 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment"
+          ],
+          "start": 73,
+          "end": 86
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$27.55 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "AssetsFairValueDisclosure",
+            "ShortTermInvestments"
+          ],
+          "start": 502,
+          "end": 516
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$16.51 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "CashAndCashEquivalentsAtCarryingValue"
+          ],
+          "start": 544,
+          "end": 558
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.43 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentUnusedBorrowingCapacityAmount"
+          ],
+          "start": 588,
+          "end": 601
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.18 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 638,
+          "end": 651
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$20 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAccumulatedDepreciationAndAmortization"
+          ],
+          "start": 401,
+          "end": 412
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.53 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment"
+          ],
+          "start": 435,
+          "end": 448
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$44.06 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtSecuritiesAvailableForSaleAmortizedCostIncludingCashAndCashEquivalents",
+            "DebtSecuritiesAvailableForSaleIncludingCashAndCashEquivalents"
+          ],
+          "start": 606,
+          "end": 620
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.18 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "DebtInstrumentCarryingAmount"
+          ],
+          "start": 709,
+          "end": 722
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.79 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLoss",
+            "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "NetIncomeLossIncludingPortionAttributableToRedeemableNonControllingInterestAndNonControllingInterestInSubsidiaries"
+          ],
+          "start": 898,
+          "end": 911
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.09 billion",
+          "digits": 3,
+          "status": "tagged_prior",
+          "comparison": true,
+          "concepts": [
+            "NetIncomeLoss",
+            "NetIncomeLossIncludingPortionAttributableToRedeemableNonControllingInterestAndNonControllingInterestInSubsidiaries"
+          ],
+          "start": 917,
+          "end": 930,
+          "context": "automotive revenue fell 10% and net income fell to $3.79 billion from $7.09 billion. Operating cash flow slipped year over "
+        }
+      ]
+    },
+    "WMT": {
+      "accession": "0000104169-26-000055",
+      "fiscal_year_end": "2026-01-31",
+      "facts": 863,
+      "figures": 31,
+      "tagged_current": 22,
+      "in_prose": 3,
+      "tagged_prior": 0,
+      "tagged_other": 0,
+      "not_found": 6,
+      "results": [
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$706.4 billion",
+          "digits": 4,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 98,
+          "end": 112
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$29.8 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 139,
+          "end": 152
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$22.3 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLossIncludingPortionAttributableToNonredeemableNoncontrollingInterest",
+            "ProfitLoss"
+          ],
+          "start": 190,
+          "end": 203
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$20.2 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "SegmentExpenditureAdditionToLongLivedAssets"
+          ],
+          "start": 209,
+          "end": 222
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.9 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 408,
+          "end": 421,
+          "context": " adding to, not cannibalizing, the store base. Free cash flow rose to $14.9 billion from $12.7 billion even as capex climbe"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$12.7 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 427,
+          "end": 440,
+          "context": "nibalizing, the store base. Free cash flow rose to $14.9 billion from $12.7 billion even as capex climbed to $26.6 billion,"
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$26.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsToAcquirePropertyPlantAndEquipment",
+            "SegmentExpenditureAdditionToLongLivedAssets"
+          ],
+          "start": 466,
+          "end": 479
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$30.0 billion",
+          "digits": 3,
+          "status": "in_prose",
+          "comparison": false,
+          "concepts": [],
+          "start": 512,
+          "end": 525
+        },
+        {
+          "side": "bull",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$0.9 billion",
+          "digits": 1,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentFaceAmount",
+            "DerivativeFairValueOfDerivativeNet",
+            "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense"
+          ],
+          "start": 668,
+          "end": 680
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.9 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 98,
+          "end": 111,
+          "context": " picture is weaker than the headline suggests. Free cash flow rose to $14.9 billion partly because of \"lower cash tax payme"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$7.5 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DividendsCash",
+            "PaymentsOfDividendsCommonStock"
+          ],
+          "start": 473,
+          "end": 485
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$8.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "PaymentsForRepurchaseOfCommonStock",
+            "StockRepurchasedAndRetiredDuringPeriodValue",
+            "TreasuryStockValueAcquiredCostMethod"
+          ],
+          "start": 503,
+          "end": 515
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingLeaseLiability"
+          ],
+          "start": 522,
+          "end": 535
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.9 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": true,
+          "concepts": [],
+          "start": 545,
+          "end": 558,
+          "context": ".5 billion plus buybacks of $8.1 billion total $15.6 billion, against $14.9 billion of free cash flow. Short-term borrowing"
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.6 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "ShortTermBorrowings"
+          ],
+          "start": 608,
+          "end": 620
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.1 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 626,
+          "end": 638
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$22.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LesseeOperatingLeaseLiabilityPaymentsDue"
+          ],
+          "start": 683,
+          "end": 696
+        },
+        {
+          "side": "bear",
+          "round": 1,
+          "where": "argument",
+          "index": 0,
+          "figure": "$0.9 billion",
+          "digits": 1,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentFaceAmount",
+            "DerivativeFairValueOfDerivativeNet",
+            "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense"
+          ],
+          "start": 828,
+          "end": 840
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.9 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 67,
+          "end": 80,
+          "context": "The bear's cash math is accurate but incomplete. Free cash flow of $14.9 billion covered most of the $15.6 billion in di"
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingLeaseLiability"
+          ],
+          "start": 101,
+          "end": 114
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$41.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "NetCashProvidedByUsedInOperatingActivities"
+          ],
+          "start": 200,
+          "end": 213
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 388,
+          "end": 400
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$22.3 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "NetIncomeLossIncludingPortionAttributableToNonredeemableNoncontrollingInterest",
+            "ProfitLoss"
+          ],
+          "start": 756,
+          "end": 769
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LineOfCreditFacilityMaximumBorrowingCapacity",
+            "LineOfCreditFacilityRemainingBorrowingCapacity",
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 819,
+          "end": 832
+        },
+        {
+          "side": "bull",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$0.9 billion",
+          "digits": 1,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "DebtInstrumentFaceAmount",
+            "DerivativeFairValueOfDerivativeNet",
+            "EmployeeServiceShareBasedCompensationTaxBenefitFromCompensationExpense"
+          ],
+          "start": 980,
+          "end": 992
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$5.1 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingIncomeLoss"
+          ],
+          "start": 48,
+          "end": 60
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.6 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "OperatingLeaseLiability"
+          ],
+          "start": 452,
+          "end": 465
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$14.9 billion",
+          "digits": 3,
+          "status": "not_found",
+          "comparison": false,
+          "concepts": [],
+          "start": 493,
+          "end": 506,
+          "context": "turn. Shareholder payouts of $15.6 billion exceeded free cash flow of $14.9 billion. Short-term borrowings more than double"
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$6.6 billion",
+          "digits": 2,
+          "status": "tagged_current",
+          "comparison": true,
+          "concepts": [
+            "ShortTermBorrowings"
+          ],
+          "start": 551,
+          "end": 563
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$3.1 billion",
+          "digits": 2,
+          "status": "in_prose",
+          "comparison": true,
+          "concepts": [],
+          "start": 569,
+          "end": 581
+        },
+        {
+          "side": "bear",
+          "round": 2,
+          "where": "argument",
+          "index": 0,
+          "figure": "$15.0 billion",
+          "digits": 3,
+          "status": "tagged_current",
+          "comparison": false,
+          "concepts": [
+            "LineOfCreditFacilityMaximumBorrowingCapacity",
+            "LineOfCreditFacilityRemainingBorrowingCapacity",
+            "RevenueFromContractWithCustomerExcludingAssessedTax"
+          ],
+          "start": 587,
+          "end": 600
+        }
+      ]
+    }
+  }
+}
