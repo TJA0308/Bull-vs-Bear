@@ -213,6 +213,33 @@
       (ok ? "Verified " : "Not verified ") + Math.round(claim.score));
   }
 
+  // Dollar amounts the number check looked at (xbrl.py): underlined, with the verdict on hover.
+  var FIG_LABEL = {
+    tagged_current: "Found in the filing's tagged numbers for this fiscal year",
+    in_prose: "The filing states this amount in its own text",
+    tagged_prior: "Matches an earlier year's number",
+    tagged_other: "Matches a number for another period",
+    not_found: "Not found by the number check. It may be a sum, a forecast, or a figure the filing shows without a scale word."
+  };
+  var FIG_CLASS = { tagged_current: "ok", in_prose: "ok", tagged_prior: "prior", tagged_other: "prior", not_found: "no" };
+
+  function figNodes(text, figs) {
+    if (!figs || !figs.length) return [text];
+    var out = [], at = 0;
+    figs.forEach(function (f) {
+      if (f.s < at) return;
+      var span = h("span", { "class": "f " + FIG_CLASS[f.k], tabindex: "0", text: text.slice(f.s, f.e) });
+      var lines = [{ t: FIG_LABEL[f.k], c: "tv" }];
+      if (f.c.length) lines.push({ t: "Closest tagged fact: " + f.c[0] });
+      if (f.k === "tagged_prior") lines.push({ t: f.p ? "Reads as a comparison (\u201cfrom \u2026\u201d), which is fine." : "Not introduced as a comparison, so check it is not stale." });
+      bindTip(span, lines);
+      out.push(text.slice(at, f.s), span);
+      at = f.e;
+    });
+    out.push(text.slice(at));
+    return out;
+  }
+
   function claimEl(claim) {
     var src = h("div", { "class": "src" });
     var btn = h("button", { "class": "src-btn", type: "button", "aria-expanded": "false" }, "Source", icon("caret-down"));
@@ -231,14 +258,14 @@
       }
     });
     return h("li", { "class": "claim" },
-      h("div", { "class": "row" }, h("p", { "class": "text", text: claim.claim }), h("div", { "class": "tools" }, badge(claim), btn)), src);
+      h("div", { "class": "row" }, h("p", { "class": "text" }, figNodes(claim.claim, claim.figs)), h("div", { "class": "tools" }, badge(claim), btn)), src);
   }
 
   function turnEl(side, turn, first) {
     return h("article", { "class": "turn" },
       h("div", { "class": "who" }, h("span", { "class": "side-dot " + side }), SIDE_NAME[side] + " analyst",
         h("span", { "class": "sub", text: first ? "opens the round" : "replies" })),
-      h("p", { "class": "arg", text: turn.argument }),
+      h("p", { "class": "arg" }, figNodes(turn.argument, turn.figs)),
       h("ul", { "class": "claims" }, turn.claims.map(claimEl)));
   }
 
@@ -324,8 +351,14 @@
   function currentDebate() { return debateFor(state.ticker, state.order) || debateFor(state.ticker, "base"); }
 
   function debateHead(d) {
+    var hasFigs = d.rounds.some(function (r) {
+      return ["bull", "bear"].some(function (side) { return r[side].figs || r[side].claims.some(function (c) { return c.figs; }); });
+    });
     return h("div", {}, h("p", { "class": "round-title", text: d.name + ", 10-K filed " + d.filingDate }),
-      h("p", { "class": "muted", style: "font-size:14px", text: d.bullFirst ? "The bull speaks first in each round; the bear replies." : "The bear speaks first in each round; the bull replies." }));
+      h("p", { "class": "muted", style: "font-size:14px", text: d.bullFirst ? "The bull speaks first in each round; the bear replies." : "The bear speaks first in each round; the bull replies." }),
+      hasFigs ? h("p", { "class": "muted fig-key", style: "font-size:13.5px" }, "Dollar amounts are checked against the filing's numbers: ",
+        h("span", { "class": "f ok", text: "found" }), " ", h("span", { "class": "f prior", text: "earlier year" }), " ", h("span", { "class": "f no", text: "not found" }),
+        ". Hover for detail.") : null);
   }
 
   function renderDebate() {
@@ -390,6 +423,7 @@
           wrap.append(art); follow(art);
         }]);
         typeInto(function () { return argP; }, turn.argument, 4, 45, steps);
+        if (turn.figs) steps.push([60, function () { argP.replaceChildren.apply(argP, figNodes(turn.argument, turn.figs)); }]);
         turn.claims.forEach(function (c) {
           var li, txt, tools, quote;
           steps.push([450, function () {
@@ -398,6 +432,7 @@
             list.append(li); follow(li);
           }]);
           typeInto(function () { return txt; }, c.claim, 4, 40, steps);
+          if (c.figs) steps.push([60, function () { txt.replaceChildren.apply(txt, figNodes(c.claim, c.figs)); }]);
           steps.push([300, function () { quote = h("p", { "class": "quote" }); li.append(quote); }]);
           typeInto(function () { return quote; }, "“" + c.quote + "”", 6, 30, steps);
           steps.push([450, function () {
@@ -969,6 +1004,55 @@
   })();
 
   // ======================================================================
+  // Number check: dollar amounts in the arguments vs the filing's XBRL numbers
+  // ======================================================================
+  (function numbers() {
+    var X = D.xbrl, host = $("#numbers-card");
+    if (!X) return;
+    host.hidden = false;
+    var c = X.counts, total = X.figures;
+    var parts = [
+      ["tagged_current", "Tagged for the fiscal year", "cur"],
+      ["in_prose", "Stated in the filing's text", "prose"],
+      ["tagged_prior", "Only an earlier year's number", "prior"],
+      ["tagged_other", "Only another period's number", "other"],
+      ["not_found", "Not found", "none"]
+    ].filter(function (p) { return c[p[0]] > 0; });
+
+    mountChart(host, {
+      title: "Do the dollar amounts the analysts wrote exist in the filing?",
+      sub: "The quote checker only covers quotes. This checks the " + total + " dollar amounts written in the arguments and claims against the numbers tagged in the filing (its XBRL data) and against its text.",
+      draw: function (body) {
+        var bar = h("div", { "class": "stack", role: "img", "aria-label": parts.map(function (p) { return c[p[0]] + " " + p[1]; }).join(", ") },
+          parts.map(function (p) { return h("span", { "class": "seg " + p[2], style: "flex:" + c[p[0]] }); }));
+        var list = h("ul", { "class": "stack-key" }, parts.map(function (p) {
+          return h("li", {}, h("i", { "class": "seg " + p[2] }), h("span", { "class": "n", text: String(c[p[0]]) }), p[1], h("span", { "class": "of", text: pct(c[p[0]] / total) }));
+        }));
+        var rows = X.byDigits.map(function (r) {
+          return h("tr", {}, h("td", { text: r.digits }), h("td", { text: String(r.figures) }), h("td", { "class": "strong", text: pct(r.found) }),
+            h("td", { text: pct(r.wrongCompany) }), h("td", { text: pct(r.offByOne) }));
+        });
+        body.append(bar, list,
+          h("p", { "class": "mini-cap", text: "How much does \u201cfound\u201d prove? It depends on how many digits the amount shows. The last two columns run the same check on wrong amounts: the same amounts against another company's filing, and each amount with its last digit changed by one." }),
+          h("div", { "class": "tbl-scroll" }, h("table", { "class": "mini" },
+            h("thead", {}, h("tr", {}, ["Digits shown", "Amounts", "Found", "Wrong company", "Off by one"].map(function (t) { return h("th", { scope: "col", text: t }); }))),
+            h("tbody", {}, rows))));
+      },
+      table: function () {
+        return { head: ["Result", "Amounts", "Share"], rows: parts.map(function (p) { return [p[1], c[p[0]], pct(c[p[0]] / total)]; }) };
+      }
+    });
+
+    var four = X.byDigits[X.byDigits.length - 1];
+    host.after(h("p", { "class": "takeaway",
+      text: pct((c.tagged_current + c.in_prose) / total) + " of the amounts are tagged for the fiscal year or stated in the filing's text. " +
+        "Of the " + c.tagged_prior + " that match only an earlier year, " + X.afterFrom + " follow words like \u201cfrom\u201d, so they are comparisons, not stale numbers. " +
+        "The check could not find " + c.not_found + ", which is not the same as wrong: " + X.freeCashFlow + " are free cash flow, a figure each company defines for itself and writes as a table row without a scale word. " +
+        "A match proves more the more digits an amount shows: with four or more, " + pct(four.found) + " are found against " + pct(four.wrongCompany) +
+        " when the same amounts are checked against another company's filing. With one or two digits the check says almost nothing." }));
+  })();
+
+  // ======================================================================
   // How it works
   // ======================================================================
   (function how() {
@@ -982,7 +1066,7 @@
       { t: "Debate", p: "The bull and the bear each read the extracted text, argue for two rounds, and back every claim with a word-for-word quote.",
         stat: "About " + plural(m.callsPerDebate, "model call", "model calls") + " and " + Math.round(m.tokensInPerDebate / 1000) + "k input tokens per debate, roughly $" + m.costPerDebate.toFixed(2) + ".",
         peeks: [["Bull instructions", P.bull + "\n\n" + P.outputFormat], ["Bear instructions", P.bear + "\n\n" + P.outputFormat]] },
-      { t: "Verify", p: "Plain Python checks each quote against the filing. An exact match passes at once. Anything else gets a fuzzy score, and quotes under five words are rejected.",
+      { t: "Verify", p: "Plain Python checks each quote against the filing. An exact match passes at once. Anything else gets a fuzzy score, and quotes under five words are rejected. A second check looks up each dollar amount in the arguments among the numbers tagged in the filing.",
         peeks: [["The checker's code", D.code.normalize + "\n\n" + D.code.verify]] },
       { t: "Judge", p: "A final call scores both sides on evidence, logic and responsiveness. It is told which quotes were not verified, and that speaking first or last is not a reason to win.",
         peeks: [["Judge instructions", P.judge]] }
@@ -1000,7 +1084,7 @@
       ["A small test", cap(word(m.debates)) + " companies, one debate each per setup." + (D.bias.noise ? " Debating the same companies again moved the bear's share of judgments by " + Math.round(D.bias.noise.noiseGap) + " points, so each percentage is one draw, not a precise measurement." + (D.bias.repeats ? " Across " + word(D.bias.repeats.nFull) + " repeats of the same input, the bear's share ranged from " + Math.min.apply(null, D.bias.repeats.bearShare.full) + "% to " + Math.max.apply(null, D.bias.repeats.bearShare.full) + "%." : "") : " The percentages are rough estimates, not precise measurements.")],
       ["Mostly one model family", "The debaters are " + modelName(D.model) + (D.bias.judges ? ", and the judges compared are " + modelName(D.bias.judges.firstModel) + " and " + modelName(D.bias.judges.secondModel) + (extraJudges.length ? " (both Claude) and " + extraJudges.map(function (e) { return modelName(e.model); }).join(", ") : "") : ", and so is the judge") + ". " + (extraJudges.length ? "Only one judge is from outside the Claude family, on one draw, and its result was inconclusive, so a bias shared across the family is not settled" : "All Claude models, so a bias shared across the family is untested") + ", and there is no answer key to say which judge is right."],
       ["Listing order scrambles the dialogue", "When the judge lists the side that spoke second first, it reads a reply before the argument it answers. The listing-order results mix pure position bias with that effect." + (D.bias.chrono ? " Re-judging the debates in speaking order gave similar bear shares, so this did not create the bear's edge." : "")],
-      ["Quotes are checked, not claims", "The checker proves the words (and numbers) are in the filing. It cannot tell whether the quote really supports the claim built on it, and a one-word wording change can still pass."],
+      ["Quotes are checked, not claims", "The checker proves the words (and numbers) are in the filing. It cannot tell whether the quote really supports the claim built on it, and a one-word wording change can still pass. Dollar amounts in the arguments get their own check, but percentages do not."],
       ["Banks are skipped", "Banks such as JPMorgan keep their MD&A in a separate exhibit, so the extractor rejects them instead of guessing."],
       ["No stock predictions", "This shows how arguments are made and judged. It says nothing about whether a stock will go up or down."]
     ];

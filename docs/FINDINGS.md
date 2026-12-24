@@ -114,3 +114,31 @@ The code checker proves a quote's words are in the filing, not that they back th
 
 - **Why this number should be read with care:** the model labelled 9 of the 10 hand-built mismatches "no", yet my labels called 6 of those 10 "partly" or "yes" (5 of the 9 the model called "no"), including a free-cash-flow table against a claim about segment EBIT. So either some of my labels are wrong or my labelling was too loose, and 40 pairs is a very small test. The result says the check was not shown to agree with these labels, not that the idea is bad.
 - **Not changed after seeing it:** the thresholds and the verdict stay as committed.
+
+## 8. The dollar amounts the analysts wrote mostly exist in the filing, and a match proves more the more digits it shows
+
+The quote checker (finding 4) only covers quotes. The argument and each claim are free text, so a sentence like "Net sales rose to $478.8 billion" had no check at all. Every 10-K is inline XBRL: the numbers in its statements are tagged in the HTML with a concept, period and unit. `xbrl.py` reads those tags from the same cached filing the agents read, and looks up every dollar amount with a scale word ("$12.5 billion", "$300 million") written in the arguments and claims. It also asks whether the filing's own text states that amount. No model is involved and it costs nothing: it runs on the cached filings in about 25 seconds.
+
+**423 dollar amounts in 15 debates** (Alphabet's debate wrote none):
+
+| What the check found | Amounts | Share |
+| --- | --- | --- |
+| A fact tagged for the fiscal year being debated | 309 | 73% |
+| The filing's own text states that amount | 73 | 17% |
+| Only an earlier year's tagged fact | 14 | 3% |
+| Not found | 27 | 6% |
+
+A match can be luck, so the same check was run on wrong amounts. "Found" here means tagged for the year or stated in the text.
+
+| Digits the amount shows | Amounts | Found | Same amounts, another company's filing | Last digit changed by one |
+| --- | --- | --- | --- | --- |
+| 1 to 2 (for example "$6.0 billion") | 129 | 97% | 72% | 74% |
+| 3 (for example "$85.8 billion") | 168 | 88% | 16% | 27% |
+| 4 or more (for example "$478.8 billion") | 126 | 87% | **4%** | **1%** |
+
+- **Four or more digits is real evidence; one or two digits is almost none.** A wrong company's filing "finds" 72% of the short amounts, so their 97% says nothing. For the long ones a wrong filing finds 4% and a one-digit slip 1%, against 87% for the real amounts.
+- **No stale-year number turned up.** Of the 14 that match only an earlier year's fact, 12 come right after words like "from" or "versus" ("fell from $7.61 billion to $5.43 billion"), which is what a comparison should do. The other two are chance hits on unrelated facts (one the model itself marked as its own arithmetic).
+- **"Not found" does not mean wrong.** The 27 are 12 distinct amounts. Each was looked up in the filing text by hand (a one-off check, not part of the repo's code): all 12 are there, written as table rows or in sentences with no scale word, such as `Free cash flow $ 38,219 $ 11,194` (Amazon), `Services 93,943` (Apple) and `$21,301` for cash and short-term investments (Costco). 15 of the 27 are free cash flow, a figure each company defines for itself, which is neither tagged nor written as "$X billion", so this check cannot see it. The result is that every checked amount was traced to the filing; it is not that every amount was proved right.
+- **This is an audit, not a pre-set test.** Unlike findings 1 to 7 there was no decision rule written first, and the design changed once after the first run: the filing's prose now outranks an earlier-year tag (short amounts kept matching unrelated old facts), and the control above was added to show how much luck is worth. The tests also caught a real bug before the final run: the SEC spells one number format two ways, and only one was handled. The counts above are from the final version.
+- **Limits:** only dollar amounts with a scale word are checked. Percentages, growth rates and 14 bare per-share or price amounts are not. A match means a fact with that value exists, not that the analyst used the right one. A sum, or a figure like free cash flow, cannot be confirmed. It covers 15 debates written by one model (Haiku 5.5).
+

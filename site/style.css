@@ -351,3 +351,25 @@ footer a { text-underline-offset: 3px; }
 .cmd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 14px; }
 .cmd-tools .copied { color: var(--ink-2); min-width: 7ch; }
 .cmd-tools .more { text-underline-offset: 3px; }
+
+/* Number check: dollar amounts underlined in the transcript, and the summary card */
+.f { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: help; }
+.f.ok { text-decoration-style: dotted; text-decoration-color: var(--good); }
+.f.prior { text-decoration-style: dashed; text-decoration-color: var(--neutral-bar); }
+.f.no { text-decoration-style: wavy; text-decoration-color: var(--bad); }
+.f:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.fig-key { margin-top: 6px; }
+.stack { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; margin: 6px 0 14px; }
+.stack .seg { min-width: 3px; }
+.seg.cur { background: var(--good); } .seg.prose { background: var(--bull); } .seg.prior { background: var(--neutral-bar); } .seg.other { background: var(--axis); } .seg.none { background: var(--bad); }
+.stack-key { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.stack-key li { display: flex; align-items: center; gap: 10px; }
+.stack-key i.seg { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.stack-key .n { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 3ch; text-align: right; }
+.stack-key .of { color: var(--ink-2); margin-left: auto; font-variant-numeric: tabular-nums; }
+.mini-cap { margin-top: 20px; font-size: 14px; font-weight: 600; }
+.tbl-scroll { overflow-x: auto; margin-top: 8px; }
+table.mini { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.mini th, table.mini td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+table.mini th { color: var(--ink-2); font-weight: 600; vertical-align: bottom; }
+table.mini td.strong { font-weight: 650; }

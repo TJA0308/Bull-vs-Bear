@@ -22,6 +22,7 @@ from rapidfuzz import fuzz
 import bias
 import citations
 import debate as debate_mod
+import xbrl
 from citations import MIN_WORDS, normalize, verify_quote
 from fetch import (ITEM_1A_END, ITEM_1A_START, ITEM_7_END, ITEM_7_START,
                    extract_section, get_10k_by_accession, get_cik, get_filing_html,
@@ -113,23 +114,60 @@ def locate(quote, ticker, accession):
     return {"pre": pre, "match": display[start:end], "post": post}
 
 
-def slim_debate(d):
+def load_xbrl_report():
+    """The saved dollar-figure check (python xbrl.py), or None if it was never run."""
+    if not os.path.exists(xbrl.RESULTS_PATH):
+        return None
+    with open(xbrl.RESULTS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def figure_marks(report, d):
+    """Where each checked dollar figure sits in a debate's text, for underlining.
+
+    {(round, side, where, index): [{"s": start, "e": end, "k": status, ...}]}.
+    Empty unless the saved report is about THIS debate's filing and every
+    position still lands on the figure it names, so a stale report can never
+    underline the wrong words.
+    """
+    company = (report or {}).get("per_company", {}).get(d["ticker"])
+    if not company or company["accession"] != d["filing"]["accession"]:
+        return {}
+    texts = {(r, side, where, i): text for side, r, where, i, text in xbrl.debate_texts(d)}
+    marks = {}
+    for res in company["results"]:
+        key = (res["round"], res["side"], res["where"], res.get("index"))
+        if texts.get(key, "")[res["start"]:res["end"]] != res["figure"]:
+            return {}
+        mark = {"s": res["start"], "e": res["end"], "k": res["status"], "p": res["comparison"],
+                "c": res["concepts"][:1]}
+        marks.setdefault(key, []).append(mark)
+    return marks
+
+
+def slim_debate(d, report=None):
     """Keep what the page needs; attach filing context to each quote."""
+    marks = figure_marks(report, d)
     rounds = []
     for r in d["rounds"]:
         entry = {"round": r["round"]}
         for side in ("bull", "bear"):
             turn = r[side]
             claims = []
-            for c in turn["claims"]:
-                claims.append({
+            for i, c in enumerate(turn["claims"]):
+                claim = {
                     "claim": c.get("claim", ""),
                     "quote": c.get("quote", ""),
                     "verified": c["verified"],
                     "score": c["score"],
                     "ctx": locate(c.get("quote", ""), d["ticker"], d["filing"]["accession"]),
-                })
+                }
+                if marks.get((r["round"], side, "claim", i)):
+                    claim["figs"] = marks[(r["round"], side, "claim", i)]
+                claims.append(claim)
             entry[side] = {"argument": turn["argument"], "claims": claims}
+            if marks.get((r["round"], side, "argument", 0)):
+                entry[side]["figs"] = marks[(r["round"], side, "argument", 0)]
         rounds.append(entry)
     return {
         "ticker": d["ticker"],
@@ -145,13 +183,35 @@ def slim_debate(d):
     }
 
 
-def load_debates(folder):
+def load_debates(folder, report=None):
     out = {}
     for p in sorted(glob.glob(os.path.join(folder, "*.json"))):
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
-        out[d["ticker"]] = slim_debate(d)
+        out[d["ticker"]] = slim_debate(d, report)
     return out
+
+
+def xbrl_summary(report):
+    """The dollar-figure check, shaped for the page, or None if it was never run."""
+    if not report:
+        return None
+    rows = [r for c in report["per_company"].values() for r in c["results"]]
+    rate = lambda cell: cell[0] / cell[1] if cell[1] else 0
+    by_digits = []
+    for b in xbrl.BUCKETS:
+        s, c = report["by_digits"][b], report["controls"][b]
+        by_digits.append({"digits": b, "figures": s["figures"], "found": xbrl.supported_share(s),
+                          "wrongCompany": rate(c["wrong_company"]), "offByOne": rate(c["off_by_one"])})
+    return {
+        "figures": report["overall"]["figures"],
+        "debates": sum(1 for c in report["per_company"].values() if c["figures"]),
+        "counts": {s: report["overall"][s] for s in xbrl.STATUSES},
+        "afterFrom": sum(1 for r in rows if r["status"] == "tagged_prior" and r["comparison"]),
+        "freeCashFlow": sum(1 for r in rows if r["status"] == "not_found"
+                            and "free cash flow" in r["context"].lower()),
+        "byDigits": by_digits,
+    }
 
 
 # ---- checker experiment ------------------------------------------------
@@ -370,7 +430,8 @@ def parse_prompts():
 
 
 def main():
-    base = load_debates("debates")
+    report = load_xbrl_report()
+    base = load_debates("debates", report)
     variant = load_debates(os.path.join("debates", "variants", "bear-first"))
 
     quotes = sum(d["citations"]["overall"]["total"] for d in base.values())
@@ -396,6 +457,7 @@ def main():
                  "noise": noise_summary(),
                  "repeats": repeats_summary()},
         "checker": checker_experiment(base),
+        "xbrl": xbrl_summary(report),
         "prompts": parse_prompts(),
         "code": {"verify": inspect.getsource(citations.verify_quote),
                  "normalize": inspect.getsource(citations.normalize)},
