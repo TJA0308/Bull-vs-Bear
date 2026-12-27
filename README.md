@@ -62,7 +62,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env               # then fill in your keys (the file is git-ignored)
-python -m pytest                   # 184 tests, none call an API
+python -m pytest                   # 220 tests, none call an API
 
 python fetch.py NVDA               # download the 10-K, extract Items 1A and 7
 python debate.py NVDA              # run one debate (about 2 cents)
@@ -178,7 +178,7 @@ New here? Read in this order: [`citations.py`](citations.py) (the quote checker,
 ├── debates/            one JSON per ticker, plus variants/ for each experiment
 ├── results/            saved bias, judge, repeat-draw, claim-support and number-check results
 ├── docs/               FINDINGS.md, the demo GIF and the SVGs used here
-├── tests/              184 pytest tests, none call an API
+├── tests/              220 pytest tests, none call an API
 ├── scripts/            check_key.py, label.html (hand-labelling page)
 ├── data/               cached filings and extracted text (git-ignored)
 └── .github/workflows/  tests.yml (pytest on PRs and pushes), pages.yml (deploy site)
