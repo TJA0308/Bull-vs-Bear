@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 146" role="img" aria-labelledby="t d">
+  <title id="t">Results at a glance</title>
+  <desc id="d">190 of 192 quotes were verified by code. 98 of 98 quotes with a changed number were rejected. 90 percent of 423 dollar amounts were found in the filing's XBRL tags or text. The bear's share of wins fell from 65 percent to 29 percent when the judge changed from Haiku 5.5 to Sonnet 5.5.</desc>
+  <style>
+    :root { --box:#f6f8fa; --stroke:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --bear:#d4690b; }
+    @media (prefers-color-scheme: dark) {
+      :root { --box:#161b22; --stroke:#30363d; --text:#e6edf3; --muted:#9198a1; --ok:#3fb950; --bear:#d57620; }
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+    .box { fill: var(--box); stroke: var(--stroke); stroke-width: 1.5; }
+    .num { font-size: 31px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .lab { font-size: 13.5px; font-weight: 600; }
+    .sub { font-size: 12.5px; fill: var(--muted); }
+  </style>
+
+  <!-- tile 1: quotes verified -->
+  <rect class="box" x="10" y="8" width="203" height="130" rx="10"/>
+  <rect x="26" y="22" width="28" height="4" rx="2" style="fill:var(--ok)"/>
+  <text class="num" x="26" y="64">190 / 192</text>
+  <text class="lab" x="26" y="88">quotes verified by code</text>
+  <text class="sub" x="26" y="108">the 2 misses scored 72</text>
+  <text class="sub" x="26" y="124">and 82; pass mark is 90</text>
+
+  <!-- tile 2: altered quotes rejected -->
+  <rect class="box" x="229" y="8" width="203" height="130" rx="10"/>
+  <rect x="245" y="22" width="28" height="4" rx="2" style="fill:var(--ok)"/>
+  <text class="num" x="245" y="64">98 / 98</text>
+  <text class="lab" x="245" y="88">altered quotes rejected</text>
+  <text class="sub" x="245" y="108">a fuzzy match alone</text>
+  <text class="sub" x="245" y="124">passed all 98</text>
+
+  <!-- tile 3: dollar amounts -->
+  <rect class="box" x="448" y="8" width="203" height="130" rx="10"/>
+  <rect x="464" y="22" width="28" height="4" rx="2" style="fill:var(--ok)"/>
+  <text class="num" x="464" y="64">90%</text>
+  <text class="lab" x="464" y="88">dollar amounts found</text>
+  <text class="sub" x="464" y="108">423 checked, in XBRL tags</text>
+  <text class="sub" x="464" y="124">or the filing's own text</text>
+
+  <!-- tile 4: judge shift -->
+  <rect class="box" x="667" y="8" width="203" height="130" rx="10"/>
+  <rect x="683" y="22" width="28" height="4" rx="2" style="fill:var(--bear)"/>
+  <text class="num" x="683" y="64">65% → 29%</text>
+  <text class="lab" x="683" y="88">bear's share of wins</text>
+  <text class="sub" x="683" y="108">Haiku judge vs Sonnet,</text>
+  <text class="sub" x="683" y="124">same 32 debates</text>
+</svg>

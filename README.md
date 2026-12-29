@@ -5,16 +5,26 @@
 **Two AI agents argue a stock using its real SEC 10-K. Plain code checks every quote. Then the judge gets tested for bias.**
 
 [![Tests](https://github.com/TJA0308/Bull-vs-Bear/actions/workflows/tests.yml/badge.svg)](https://github.com/TJA0308/Bull-vs-Bear/actions/workflows/tests.yml)
-[![Live site](https://img.shields.io/badge/live%20site-GitHub%20Pages-2b6cd4)](https://tja0308.github.io/Bull-vs-Bear/)
+[![Deploy site](https://github.com/TJA0308/Bull-vs-Bear/actions/workflows/pages.yml/badge.svg)](https://github.com/TJA0308/Bull-vs-Bear/actions/workflows/pages.yml)
+[![Last commit](https://img.shields.io/github/last-commit/TJA0308/Bull-vs-Bear)](https://github.com/TJA0308/Bull-vs-Bear/commits/main)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.11%2B-3776ab)
+
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-3776ab?logo=python&logoColor=white)](requirements.txt)
+[![Claude](https://img.shields.io/badge/Claude-Haiku%205.5%20%C2%B7%20Sonnet%205.5-d97757?logo=anthropic&logoColor=white)](llm.py)
+[![SEC EDGAR](https://img.shields.io/badge/data-SEC%20EDGAR%20%2B%20XBRL-1f3a5f)](fetch.py)
 ![Cost](https://img.shields.io/badge/cost-about%202%20cents%20per%20debate-1a7f37)
 
-[**Live site**](https://tja0308.github.io/Bull-vs-Bear/) · [Results](#results) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Layout](#project-layout) · [Full findings](docs/FINDINGS.md)
+[![Live demo](https://img.shields.io/badge/LIVE%20DEMO-open%20the%20site-2b6cd4?style=for-the-badge)](https://tja0308.github.io/Bull-vs-Bear/)
+[![Findings](https://img.shields.io/badge/FINDINGS-read%20the%20details-24292f?style=for-the-badge)](docs/FINDINGS.md)
+[![Quick start](https://img.shields.io/badge/QUICK%20START-run%20it-1a7f37?style=for-the-badge)](#quick-start)
+
+[Results](#results) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Layout](#project-layout) · [Development](#development) · [Limitations](#known-limitations) · [Roadmap](#roadmap)
 
 <img src="docs/demo.gif" alt="Replay of the NVIDIA debate on the live site: the bull and bear arguments type out, and each quote is checked against the filing and marked Verified" width="800">
 
 <sub>The site's Replay, shown at 2x for NVIDIA. Every quote is checked against the filing as it appears. Nothing is called live.</sub>
+
+<img src="docs/at-a-glance.svg" alt="Results at a glance: 190 of 192 quotes verified by code, 98 of 98 altered quotes rejected, 90 percent of 423 dollar amounts found in the filing, and the bear's share of wins falling from 65 to 29 percent when the judge model changes." width="860">
 
 </div>
 
@@ -23,9 +33,11 @@
 ## TL;DR
 
 - **What:** a bull agent and a bear agent debate one of 16 large companies using only its 10-K (Risk Factors and MD&A). A judge scores the debate.
-- **Grounded:** every quote is checked by code, not by a model. 190 of 192 quotes were real, and the checker rejects altered numbers. The 423 dollar amounts in the arguments are cross-checked against the filing's XBRL data too: 90% match a tagged number or the filing's own text, and the other 27 are table figures that check cannot read, mostly free cash flow.
-- **Tested:** the judge is treated as the thing under test. Swapping the judge model moved the bear's share of wins from 65% to 29%.
-- **Honest:** each experiment's decision rule was committed before the run, and a test that failed its own rule was dropped, not rescued. (Phase E's judge model changed twice after partial results; that is disclosed.)
+- **Grounded:** code, not a model, checks every quote. 190 of 192 were real, and altered numbers are rejected. 90% of the 423 dollar amounts match the filing's XBRL data or text.
+- **Tested:** the judge is the thing under test. Swapping the judge model moved the bear's share of wins from 65% to 29% on the same debates.
+- **Honest:** each decision rule was committed before its run, and a test that failed its own rule was dropped, not rescued. Phase E's judge model changed twice after partial results; that is disclosed.
+
+**Built with:** Python 3.11+ · Anthropic API (Claude Haiku 5.5, Sonnet 5.5) · Groq API (gpt-oss-120b) · SEC EDGAR + XBRL · RapidFuzz · BeautifulSoup · pytest · GitHub Actions + Pages · plain HTML/CSS/JS site, no framework
 
 ## Results
 
@@ -42,8 +54,12 @@
 **Read every percentage as one draw.** Regenerating the same debates moved the bear's share by tens of points ([finding 5](docs/FINDINGS.md#5-one-debate-per-company-is-too-noisy-to-pin-down-the-bears-share)). Comparisons that judge the same saved debates twice are not affected.
 
 <div align="center">
-<img src="docs/judge-shift.svg" alt="Same 32 debates judged by Haiku 5.5 and Sonnet 5.5. Bear wins 65 percent with Haiku and 29 percent with Sonnet." width="760">
+<img src="docs/judge-shift.svg" alt="Same 32 debates judged by Haiku 5.5, gpt-oss-120b and Sonnet 5.5. Bear wins 65 percent with Haiku, 49 with gpt-oss and 29 with Sonnet." width="760">
+<br><br>
+<img src="docs/number-check.svg" alt="Share of dollar amounts found in the real filing against another company's filing, by number of digits: 97 against 72 percent for 1 to 2 digits, 88 against 16 for 3 digits, 87 against 4 for 4 or more digits." width="760">
 </div>
+
+<div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>
 
 ## Quick start
 
@@ -116,6 +132,8 @@ cost: $0.0154 over 5 calls
 
 </details>
 
+<div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>
+
 ## How it works
 
 <div align="center">
@@ -145,6 +163,12 @@ sequenceDiagram
     J->>J: winner or tie
 ```
 
+**What the checker does to a quote**
+
+<div align="center">
+<img src="docs/quote-check.svg" alt="Three quotes checked against the filing: a real quote is verified, one with a changed number is rejected by the number rule, and a made-up quote is rejected for a low match." width="760">
+</div>
+
 **Design choices**
 
 | Choice | Why |
@@ -157,6 +181,8 @@ sequenceDiagram
 | Pre-registered thresholds | The judge-comparison rule (20 points big, 10 small) lives in `bias.py` as constants, written before the paid run. |
 | Unknown models are refused before any API call | A typo cannot spend money. |
 | Every provider goes through `llm.py` | Cost tracking, retries and per-provider limits live in one file. |
+
+<div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>
 
 ## Project layout
 
@@ -186,6 +212,14 @@ New here? Read in this order: [`citations.py`](citations.py) (the quote checker,
 
 Tested on AAPL, ADBE, AMD, AMZN, COST, CRM, GOOGL, KO, META, MSFT, NFLX, NKE, NVDA, PEP, TSLA and WMT.
 
+## Development
+
+- **Tests never call an API.** `python -m pytest` runs the whole suite offline. The debate loop is tested against a fake model ([`tests/test_debate_loop.py`](tests/test_debate_loop.py)).
+- **CI** runs pytest on Python 3.11 and 3.13 for every pull request and every push to `main`. `main` cannot be force-pushed or deleted.
+- **Rules before runs.** Thresholds for the bias experiments are constants in [`bias.py`](bias.py), committed before the paid run. `python debate.py` writes to `debates/scratch/` (git-ignored), never over the committed debates.
+
+<div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>
+
 ## Known limitations
 
 - **Banks and some other filers** (for example JPM) incorporate MD&A by reference from a separate exhibit, so there is no MD&A in the 10-K body. `fetch.py` raises a clear error when a section is under 500 words instead of returning junk.
@@ -194,7 +228,10 @@ Tested on AAPL, ADBE, AMD, AMZN, COST, CRM, GOOGL, KO, META, MSFT, NFLX, NKE, NV
 - **Small samples.** Sixteen companies, mostly one draw each; treat every percentage as a rough estimate.
 - **Mostly same-family judging.** The debaters and two of the three judges are Claude models. The one non-Claude judge is a single model on a single draw, and its result was inconclusive.
 - **Dollar amounts are checked, percentages and claims are not.** `xbrl.py` confirms that an amount exists in the filing's tagged data or text. It does not check percentages or growth rates, and a match means a fact with that value exists, not that it is the right one for the sentence ([finding 8](docs/FINDINGS.md#8-the-dollar-amounts-the-analysts-wrote-mostly-exist-in-the-filing-and-a-match-proves-more-the-more-digits-it-shows)).
+- **About 1 in 10 dollar amounts is not confirmed.** 27 of 423 (6%) were not found, and 14 (3%) matched only an earlier year's tagged fact. The 27 are 12 distinct figures, and all 12 were found in the filing text by hand: table rows, or sentences with no scale word. 15 of the 27 are free cash flow, which each company defines itself and which is not tagged ([finding 8](docs/FINDINGS.md#8-the-dollar-amounts-the-analysts-wrote-mostly-exist-in-the-filing-and-a-match-proves-more-the-more-digits-it-shows)).
 - **A verified quote proves the words are in the filing, not that they support the claim.** The model check for that failed its own test ([finding 7](docs/FINDINGS.md#7-a-model-check-of-does-the-quote-support-the-claim-did-not-pass-its-own-test)).
+
+<div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>
 
 ## Roadmap
 
