@@ -18,11 +18,11 @@
 [![Findings](https://img.shields.io/badge/FINDINGS-read%20the%20details-24292f?style=for-the-badge)](docs/FINDINGS.md)
 [![Quick start](https://img.shields.io/badge/QUICK%20START-run%20it-1a7f37?style=for-the-badge)](#quick-start)
 
-[Results](#results) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Layout](#project-layout) · [Development](#development) · [Limitations](#known-limitations) · [Roadmap](#roadmap)
+[Results](#results) · [Tour](#tour-of-the-site) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Layout](#project-layout) · [Development](#development) · [Limitations](#known-limitations) · [Roadmap](#roadmap)
 
-<img src="docs/demo.gif" alt="Replay of the NVIDIA debate on the live site: the bull and bear arguments type out, and each quote is checked against the filing and marked Verified" width="800">
+<img src="docs/demo.gif" alt="Captioned walkthrough of the NVIDIA debate replay on the live site: the bull argues, each quote is looked up in the filing and highlighted as Verified, the bear answers, and the judge's verdict appears." width="800">
 
-<sub>The site's Replay, shown at 2x for NVIDIA. Every quote is checked against the filing as it appears. Nothing is called live.</sub>
+<sub>The site's Replay for NVIDIA at normal speed (1x), under 40 seconds, with captions. Each quote is looked up in the 10-K and highlighted where it is found. The last frame shows the judge's verdict. Nothing is called live. <a href="#tour-of-the-site">More screenshots below.</a></sub>
 
 <img src="docs/at-a-glance.svg" alt="Results at a glance: 190 of 192 quotes verified by code, 98 of 98 altered quotes rejected, 90 percent of 423 dollar amounts found in the filing, and the bear's share of wins falling from 65 to 29 percent when the judge model changes." width="860">
 
@@ -57,6 +57,55 @@
 <img src="docs/judge-shift.svg" alt="Same 32 debates judged by Haiku 5.5, gpt-oss-120b and Sonnet 5.5. Bear wins 65 percent with Haiku, 49 with gpt-oss and 29 with Sonnet." width="760">
 <br><br>
 <img src="docs/number-check.svg" alt="Share of dollar amounts found in the real filing against another company's filing, by number of digits: 97 against 72 percent for 1 to 2 digits, 88 against 16 for 3 digits, 87 against 4 for 4 or more digits." width="760">
+</div>
+
+## Tour of the site
+
+Screenshots of the [live site](https://tja0308.github.io/Bull-vs-Bear/), taken by [`scripts/record_walkthrough.py`](scripts/record_walkthrough.py) from the real page, so they match what you will see. Click one to open that section.
+
+<div align="center">
+<a href="https://tja0308.github.io/Bull-vs-Bear/"><img src="docs/tour/1-landing.png" alt="The landing page: the headline, two verified quotes from the Apple debate, and four key numbers: 16 companies, 99 percent of 192 quotes found in the filing, 192 judgments and 2 cents per debate." width="900"></a>
+<br>
+<b>1. Landing.</b> <sub>The claim in one line, two verified quotes from the Apple debate, and the numbers behind it.</sub>
+<br><br>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://tja0308.github.io/Bull-vs-Bear/#debates"><img src="docs/tour/2-debate.png" alt="One claim from the NVIDIA debate with a Verified 100 badge, its Source opened to show the quote the agent used, and the passage of the filing where it was found, highlighted in yellow." width="440"></a><br>
+<b>2. Read a debate</b><br>
+<sub>Pick one of 16 companies. Every claim has a badge, and Source opens the quote with the passage of the filing it was found in. Dollar amounts are underlined by whether the filing's numbers contain them.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://tja0308.github.io/Bull-vs-Bear/#debates"><img src="docs/tour/3-replay.png" alt="The Replay mid-debate: speed buttons 1x, 2x and 4x, a status line reading Round 1 of 2 with 2 of 12 quotes checked and found, and the matched passage in the filing highlighted in yellow." width="440"></a><br>
+<b>3. Watch the Replay</b><br>
+<sub>Plays a saved debate back at 1x, 2x or 4x and looks each quote up as it appears. The matched passage is highlighted. Nothing is called live.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://tja0308.github.io/Bull-vs-Bear/#debates"><img src="docs/tour/4-verdict.png" alt="The judge's verdict panel for NVIDIA reading Bear wins, with its reasoning and a chart of scores out of 10 for evidence, logic and responsiveness." width="440"></a><br>
+<b>4. The verdict</b><br>
+<sub>The winner, the judge's reasoning and its scores out of 10 for evidence, logic and responsiveness.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://tja0308.github.io/Bull-vs-Bear/#bias"><img src="docs/tour/5-bias.png" alt="The bias test section titled Is the judge fair, with stacked bars of bull, tie and bear wins for four debate setups." width="440"></a><br>
+<b>5. Is the judge fair?</b><br>
+<sub>The same debates judged under different setups: listing order, who speaks first, then a different judge model, then rerun debates.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://tja0308.github.io/Bull-vs-Bear/#checker"><img src="docs/tour/6-checker.png" alt="The quote checker section titled Can the quote checker be fooled, with a dot plot of match scores for real quotes and four kinds of altered quote against a pass mark of 90." width="440"></a><br>
+<b>6. Can the quote checker be fooled?</b><br>
+<sub>Real quotes pass 99%. A quote with a changed number passes 0%, and so does a real quote checked against another company's filing.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://tja0308.github.io/Bull-vs-Bear/#how"><img src="docs/tour/7-how.png" alt="The How it works section: five stages named Fetch, Extract, Debate, Verify and Judge, each with a short description." width="440"></a><br>
+<b>7. How it works</b><br>
+<sub>The five stages, with the exact instructions given to the agents and the checker's code one click away.</sub>
+</td>
+</tr>
+</table>
 </div>
 
 <div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>
@@ -203,9 +252,9 @@ New here? Read in this order: [`citations.py`](citations.py) (the quote checker,
 ├── site/               static page: debate replay, bias lab, quote-checker and number-check results (og.png = link-preview card)
 ├── debates/            one JSON per ticker, plus variants/ for each experiment
 ├── results/            saved bias, judge, repeat-draw, claim-support and number-check results
-├── docs/               FINDINGS.md, the demo GIF and the SVGs used here
+├── docs/               FINDINGS.md, the demo GIF, tour/ (site screenshots) and the SVGs used here
 ├── tests/              220 pytest tests, none call an API
-├── scripts/            check_key.py, label.html (hand-labelling page)
+├── scripts/            check_key.py, label.html (hand-labelling page), record_walkthrough.py (re-records the GIF and tour/)
 ├── data/               cached filings and extracted text (git-ignored)
 └── .github/workflows/  tests.yml (pytest on PRs and pushes), pages.yml (deploy site)
 ```
@@ -216,6 +265,7 @@ Tested on AAPL, ADBE, AMD, AMZN, COST, CRM, GOOGL, KO, META, MSFT, NFLX, NKE, NV
 
 - **Tests never call an API.** `python -m pytest` runs the whole suite offline. The debate loop is tested against a fake model ([`tests/test_debate_loop.py`](tests/test_debate_loop.py)).
 - **CI** runs pytest on Python 3.11 and 3.13 for every pull request and every push to `main`. `main` cannot be force-pushed or deleted.
+- **The pictures are generated.** `python scripts/record_walkthrough.py` re-records `docs/demo.gif` and `docs/tour/` from the real site, so they cannot drift from the page. It needs `pip install playwright pillow` (not in `requirements.txt`). The Replay runs on a fake clock, so the timing does not depend on the machine.
 - **Rules before runs.** Thresholds for the bias experiments are constants in [`bias.py`](bias.py), committed before the paid run. `python debate.py` writes to `debates/scratch/` (git-ignored), never over the committed debates.
 
 <div align="right"><sub><a href="#bull-vs-bear">↑ Back to top</a></sub></div>

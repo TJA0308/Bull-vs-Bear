@@ -994,6 +994,7 @@
       }
     });
 
+    reveal(host);
     var rate = function (k) { return accepted(ck.rows[k]) / ck.rows[k].length; };
     var scoreRate = function (k) { return passScore(ck.rows[k]) / ck.rows[k].length; };
     host.after(h("p", { "class": "takeaway",
@@ -1043,6 +1044,7 @@
       }
     });
 
+    reveal(host);
     var four = X.byDigits[X.byDigits.length - 1];
     host.after(h("p", { "class": "takeaway",
       text: pct((c.tagged_current + c.in_prose) / total) + " of the amounts are tagged for the fiscal year or stated in the filing's text. " +
