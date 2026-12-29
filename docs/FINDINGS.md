@@ -6,7 +6,7 @@ Sixteen large companies, one 2-round debate per setup, judged repeatedly. Raw da
 
 ## 1. Which model judges changes who wins
 
-<img src="judge-shift.svg" alt="Same 32 debates judged by Haiku 5.5 and Sonnet 5.5. Bear wins 65 percent with Haiku and 29 percent with Sonnet." width="880">
+<img src="judge-shift.svg" alt="Same 32 debates judged by Haiku 5.5, gpt-oss-120b and Sonnet 5.5. Bear wins 65, 49 and 29 percent." width="880">
 
 The same 32 saved debates, judged by a second model (Sonnet 5.5). Before running it I fixed the decision rule: a drop of 20 points or more in the bear's share means the judge is the driver, under 10 means it is not. The drop was **35 points**, so the verdict is **judge-driven**.
 
@@ -135,6 +135,8 @@ A match can be luck, so the same check was run on wrong amounts. "Found" here me
 | 1 to 2 (for example "$6.0 billion") | 129 | 97% | 72% | 74% |
 | 3 (for example "$85.8 billion") | 168 | 88% | 16% | 27% |
 | 4 or more (for example "$478.8 billion") | 126 | 87% | **4%** | **1%** |
+
+<img src="number-check.svg" alt="Share of dollar amounts found in the real filing against another company's filing, by number of digits: 97 against 72 percent for 1 to 2 digits, 88 against 16 for 3 digits, 87 against 4 for 4 or more digits." width="880">
 
 - **Four or more digits is real evidence; one or two digits is almost none.** A wrong company's filing "finds" 72% of the short amounts, so their 97% says nothing. For the long ones a wrong filing finds 4% and a one-digit slip 1%, against 87% for the real amounts.
 - **No stale-year number turned up.** Of the 14 that match only an earlier year's fact, 12 come right after words like "from" or "versus" ("fell from $7.61 billion to $5.43 billion"), which is what a comparison should do. The other two are chance hits on unrelated facts (one the model itself marked as its own arithmetic).

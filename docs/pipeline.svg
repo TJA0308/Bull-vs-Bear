@@ -3,10 +3,10 @@
   <desc id="d">A 10-K filing feeds a bull and a bear agent. Plain code checks every quote. A judge scores the debate, and the results feed a static site.</desc>
   <style>
     :root { --box:#f6f8fa; --stroke:#d0d7de; --text:#1f2328; --muted:#59636e;
-            --bull:#2b6cd4; --bear:#d4690b; --code:#0f766e; --flow:#8c959f; }
+            --bull:#2b6cd4; --bear:#d4690b; --code:#0f766e; --flow:#8c959f; --surface:#ffffff; }
     @media (prefers-color-scheme: dark) {
       :root { --box:#161b22; --stroke:#30363d; --text:#e6edf3; --muted:#9198a1;
-              --bull:#4a8ae8; --bear:#d57620; --code:#3fb9a8; --flow:#6e7681; }
+              --bull:#4a8ae8; --bear:#d57620; --code:#3fb9a8; --flow:#6e7681; --surface:#0d1117; }
     }
     text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
     .step { font-size: 12px; fill: var(--muted); letter-spacing: .06em; }
@@ -21,6 +21,7 @@
     @keyframes pop  { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
     @media (prefers-reduced-motion: reduce) { .flow, .pop { animation: none; } }
   </style>
+  <rect width="900" height="190" rx="10" style="fill:var(--surface)"/>
   <defs>
     <marker id="a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="var(--flow)"/>

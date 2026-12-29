@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 368" role="img" aria-labelledby="t d">
+  <title id="t">Dollar amounts: a match means something only with four or more digits</title>
+  <desc id="d">Share of dollar amounts found in the filing, against the same amounts looked up in another company's filing. Amounts of 1 to 2 digits: 97 percent found, 72 percent in another company's filing. 3 digits: 88 percent against 16 percent. 4 or more digits: 87 percent against 4 percent.</desc>
+  <style>
+    :root { --text:#1f2328; --muted:#59636e; --grid:#d0d7de; --real:#1a7f37; --other:#848d97; --surface:#ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --text:#e6edf3; --muted:#9198a1; --grid:#30363d; --real:#3fb950; --other:#6e7681; --surface:#0d1117; }
+    }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+    .title { font-size: 17px; font-weight: 600; }
+    .muted { font-size: 12.5px; fill: var(--muted); }
+    .row   { font-size: 14px; font-weight: 600; }
+    .val   { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .grid  { stroke: var(--grid); stroke-width: 1; }
+    .bar   { transform-box: fill-box; transform-origin: left center; animation: grow 1s cubic-bezier(.2,.7,.2,1) both; }
+    .d2 { animation-delay: .25s; } .d3 { animation-delay: .5s; }
+    .fade  { animation: fade .6s ease-out 1.1s both; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .bar, .fade { animation: none; } }
+  </style>
+  <rect width="880" height="368" rx="10" style="fill:var(--surface)"/>
+
+  <text class="title" x="10" y="26">Dollar amounts: a match means something only with 4 or more digits</text>
+  <text class="muted" x="10" y="46">Share of the 423 dollar amounts found in the filing, against the same amounts looked up in another company's filing</text>
+
+  <!-- legend -->
+  <rect x="560" y="60" width="12" height="12" rx="3" style="fill:var(--real)"/><text class="muted" x="578" y="71">The real filing</text>
+  <rect x="680" y="60" width="12" height="12" rx="3" style="fill:var(--other)"/><text class="muted" x="698" y="71">Another company's filing</text>
+
+  <!-- scale: bars start at x=190, 100% = 640px (6.4 px per point) -->
+  <line class="grid" x1="190" y1="84" x2="190" y2="318"/>
+  <line class="grid" x1="510" y1="84" x2="510" y2="318"/>
+  <line class="grid" x1="830" y1="84" x2="830" y2="318"/>
+  <text class="muted" x="190" y="338" text-anchor="middle">0%</text>
+  <text class="muted" x="510" y="338" text-anchor="middle">50%</text>
+  <text class="muted" x="830" y="338" text-anchor="middle">100%</text>
+
+  <!-- 1 to 2 digits: 129 amounts, 97 / 72 -->
+  <text class="row" x="10" y="106">1 to 2 digits</text>
+  <text class="muted" x="10" y="124">129 amounts</text>
+  <text class="muted" x="10" y="140">almost no evidence</text>
+  <rect class="bar" x="190" y="92" width="620.8" height="24" rx="4" style="fill:var(--real)"/>
+  <rect class="bar d2" x="190" y="122" width="460.8" height="24" rx="4" style="fill:var(--other)"/>
+  <g class="fade">
+    <text class="val" x="819" y="109">97%</text>
+    <text class="val" x="659" y="139">72%</text>
+  </g>
+
+  <!-- 3 digits: 168 amounts, 88 / 16 -->
+  <text class="row" x="10" y="188">3 digits</text>
+  <text class="muted" x="10" y="206">168 amounts</text>
+  <rect class="bar" x="190" y="174" width="563.2" height="24" rx="4" style="fill:var(--real)"/>
+  <rect class="bar d2" x="190" y="204" width="102.4" height="24" rx="4" style="fill:var(--other)"/>
+  <g class="fade">
+    <text class="val" x="762" y="191">88%</text>
+    <text class="val" x="301" y="221">16%</text>
+  </g>
+
+  <!-- 4 or more digits: 126 amounts, 87 / 4 -->
+  <text class="row" x="10" y="270">4 or more digits</text>
+  <text class="muted" x="10" y="288">126 amounts</text>
+  <text class="muted" x="10" y="304">real evidence</text>
+  <rect class="bar" x="190" y="256" width="556.8" height="24" rx="4" style="fill:var(--real)"/>
+  <rect class="bar d2" x="190" y="286" width="25.6" height="24" rx="4" style="fill:var(--other)"/>
+  <g class="fade">
+    <text class="val" x="756" y="273" style="font-weight:700">87%</text>
+    <text class="val" x="224" y="303" style="font-weight:700">4%</text>
+  </g>
+
+  <text class="muted" x="10" y="360">At 4 or more digits a wrong company's filing finds 4% and a one-digit slip 1%, against 87% for the real amounts.</text>
+</svg>
