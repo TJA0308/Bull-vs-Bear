@@ -71,9 +71,9 @@ Screenshots of the [live site](https://tja0308.github.io/Bull-vs-Bear/), taken b
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://tja0308.github.io/Bull-vs-Bear/#debates"><img src="docs/tour/2-debate.png" alt="A debate page for NVIDIA: the bull's argument with dollar amounts underlined by how well they match the filing, a Verified 100 badge on a claim with its quote and source opened, and the judge's verdict beside it." width="440"></a><br>
+<a href="https://tja0308.github.io/Bull-vs-Bear/#debates"><img src="docs/tour/2-debate.png" alt="One claim from the NVIDIA debate with a Verified 100 badge, its Source opened to show the quote the agent used, and the passage of the filing where it was found, highlighted in yellow." width="440"></a><br>
 <b>2. Read a debate</b><br>
-<sub>Pick one of 16 companies. Every claim has a badge, dollar amounts are underlined by whether the filing's numbers contain them, and Source opens the passage a quote came from.</sub>
+<sub>Pick one of 16 companies. Every claim has a badge, and Source opens the quote with the passage of the filing it was found in. Dollar amounts are underlined by whether the filing's numbers contain them.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://tja0308.github.io/Bull-vs-Bear/#debates"><img src="docs/tour/3-replay.png" alt="The Replay mid-debate: speed buttons 1x, 2x and 4x, a status line reading Round 1 of 2 with 2 of 12 quotes checked and found, and the matched passage in the filing highlighted in yellow." width="440"></a><br>

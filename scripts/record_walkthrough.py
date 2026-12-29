@@ -202,11 +202,12 @@ def record_tour(browser, url, out, ticker):
     png(page, out / "1-landing.png", clip={"x": 0, "y": 0, "width": W, "height": min(bottom + 28, 1000)})
     page.set_viewport_size({"width": W, "height": H})
 
-    # 2. one debate with a quote's source opened
+    # 2. one claim with its badge and its source opened
     pick_company(page, ticker)
     scroll_to(page, "#debates .workspace", 156)
     page.locator("#transcript .src-btn").first.click()
     page.wait_for_timeout(SETTLE_MS)
+    scroll_to(page, "#transcript .claim", 190)
     png(page, out / "2-debate.png")
 
     # 3. the Replay part-way, a quote just found in the filing
